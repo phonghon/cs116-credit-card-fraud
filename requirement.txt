@@ -1,0 +1,25 @@
+# Versions used in the project environment (Python 3.14).
+
+# Data, EDA, and notebooks
+ipykernel==7.4.0
+ipython==9.17.1
+jupyter-client==8.10.0
+matplotlib==3.11.2
+nbformat==5.11.1
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+
+# Classical models and training utilities
+catboost==1.2.10
+joblib==1.6.0
+lightgbm==4.7.0
+psutil==7.2.2
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+xgboost==3.4.1
+
+# Neural experiments. Choose the PyTorch build for your hardware.
+rtdl-num-embeddings==0.0.12
+tabm==0.0.3
+torch==2.14.1

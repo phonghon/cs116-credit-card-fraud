@@ -18,6 +18,12 @@ Nhóm 13 · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
 
 ## Cách mở và chạy
 
+Cài các thư viện trong [requirement.txt](requirement.txt) vào môi trường Python 3.14. Các thí nghiệm dùng GPU cần bản PyTorch phù hợp với CUDA trên máy.
+
+~~~powershell
+python -m pip install -r requirement.txt
+~~~
+
 1. Tải dữ liệu cuộc thi từ Kaggle và đặt vào `data/raw/`. EDA dùng `train.csv` và `test.csv`. Các bước xuất dự đoán dùng thêm mẫu nộp bài do Kaggle cung cấp.
 2. Mở [notebook EDA](eda/00_eda.ipynb) và chọn kernel Python có pandas, NumPy, Matplotlib và ipykernel. Chạy **Run All** từ thư mục dự án hoặc `eda/`. Notebook đọc dữ liệu gốc và xuất biểu đồ dùng trong báo cáo.
 3. Mở [notebook đối chứng](notebooks/15_classical_ml_benchmark.ipynb) để xem Logistic Regression, Decision Tree, Random Forest và boosting. Một số quy trình cũ yêu cầu môi trường cục bộ và artifact từ các thí nghiệm trước.
