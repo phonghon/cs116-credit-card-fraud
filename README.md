@@ -1,6 +1,8 @@
-# CS116 — Dự đoán gian lận giao dịch thẻ tín dụng
+# Đồ án môn học CS116.R11
 
-Nhóm 13 · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
+**Dự đoán gian lận giao dịch thẻ tín dụng**
+
+**Nhóm 13** · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
 
 Đồ án xếp hạng giao dịch theo nguy cơ gian lận. Chỉ số chính là ROC-AUC. Các thí nghiệm đi từ hồi quy logistic, cây quyết định và rừng ngẫu nhiên đến boosting, mã hóa theo nhãn và tổ hợp mô hình.
 
