@@ -1,6 +1,6 @@
-# Đồ án môn học CS116.R11
+# Dự đoán gian lận giao dịch thẻ tín dụng
 
-**Dự đoán gian lận giao dịch thẻ tín dụng**
+**Đồ án môn học CS116.R11 - Lập trình Python cho Máy học**
 
 **Nhóm 13** · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
 
