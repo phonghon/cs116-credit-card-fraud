@@ -1,7 +1,10 @@
 /data/raw/*.csv
 # Local data, artifacts and report sources.
 /results/
-/report/
+/report/*
+!/report/pdf/
+/report/pdf/*
+!/report/pdf/*.pdf
 /docs/
 /references/
 /output/local_notebooks/

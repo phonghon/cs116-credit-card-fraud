@@ -4,7 +4,7 @@ Nhóm 13 · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
 
 Đồ án xếp hạng giao dịch theo nguy cơ gian lận. Chỉ số chính là ROC-AUC. Các thí nghiệm đi từ hồi quy logistic, cây quyết định và rừng ngẫu nhiên đến boosting, mã hóa theo nhãn và tổ hợp mô hình.
 
-[Nguồn dữ liệu và trang cuộc thi Kaggle](https://www.kaggle.com/competitions/playground-series-s6e11) · [Báo cáo và kết quả (PDF)](output/pdf/bao_cao_cs116_fraud_detection.pdf)
+[Nguồn dữ liệu và trang cuộc thi Kaggle](https://www.kaggle.com/competitions/playground-series-s6e11) · [Báo cáo và kết quả (PDF)](report/pdf/bao_cao_cs116_fraud_detection.pdf)
 
 ## Cấu trúc
 
@@ -14,7 +14,7 @@ Nhóm 13 · Đinh Hoàng Phong · 24521330 · GVHD ThS. Nguyễn Đức Vũ
 | [notebooks/](notebooks/) | Kiểm tra dữ liệu, huấn luyện, kiểm định, tái lập và tổ hợp dự đoán |
 | [src/](src/) | Tiền xử lý, mã hóa đặc trưng, mô hình và suy luận |
 | [scripts/](scripts/) · [configs/](configs/) · [tests/](tests/) | Điểm chạy, cấu hình và kiểm thử |
-| [output/pdf/](output/pdf/) | Bản PDF báo cáo |
+| [report/pdf/](report/pdf/) | Bản PDF báo cáo |
 
 ## Cách mở và chạy
 
