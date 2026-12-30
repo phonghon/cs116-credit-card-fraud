@@ -1,6 +1,10 @@
 /data/raw/*.csv
-# Generated artifacts stay local. Selected evaluation summaries are tracked.
+# Local data, artifacts and report sources.
 /results/
+/report/
+/docs/
+/references/
+/output/local_notebooks/
 .env
 .env.*
 kaggle.json

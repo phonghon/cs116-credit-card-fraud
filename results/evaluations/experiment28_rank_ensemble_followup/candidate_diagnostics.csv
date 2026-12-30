@@ -1,4 +1,0 @@
-candidate,control,changed_vs_control,changed_vs_original_anchor,median_abs_rank_shift_vs_control,p99_abs_rank_shift_vs_control,csv,sha256,public_auc
-P01_dennis_zones,Dennis,15,15,0.0,0.0,P01_dennis_zones.csv,e2f27d4d27afb4da8995fe631ad9b7453180e70190b88ef9aa5bbf59dd242e46,
-P02_dennis_zones_top10_own05,P01,27912,27927,0.0,276.08499999999185,P02_dennis_zones_top10_own05.csv,c00c0f1e77fe5d2fa9c0e23593c7d0c72d7f021b75a322a3f0ff9ee7ad489064,
-S01_own_rank_gb75_b325_zones,R21-01 + Z1–Z6,298777,298777,83.0,950.0849999999919,S01_own_rank_gb75_b325_zones.csv,4d97d2f50133c6d020bca36c29bfe921fc09a5b67b8cbc9a010ce61f1c6b593d,
