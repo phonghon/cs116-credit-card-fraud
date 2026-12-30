@@ -1,0 +1,538 @@
+{
+  "experiment": "13B_TabM_nested_CV",
+  "revision": 1,
+  "hypotheses": [
+    "Neural ranking diversity",
+    "TE transfer",
+    "PLE after TE",
+    "Fixed probability ensemble complementarity"
+  ],
+  "inputs": {
+    "data/raw/train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "results/evaluations/stage2/cv_splits.npz": "4476079fa150b2dde90e48bd0338f860e8bb417233ce45717c88350552ba849b",
+    "results/evaluations/stage3a/cv_splits_seed2026.npz": "a3556c66cf3c0bbfae7dd9673729a5c8a51117cbec038970e85fb1ca795526f6",
+    "configs/experiment10_digit_te_protocol.json": "2cd7b3c07bede9f3cd8fb224bd829e32ee001e6ac9d3251b85a36d5748a1eb52",
+    "results/evaluations/experiment10_digit_te/oof_digit_te_seed42.csv": "400d305f0859e0f71c8d1428231046153b7eaa55dad4910ab72f9ad803c7912e",
+    "results/evaluations/experiment10_digit_te/oof_digit_te_seed2026.csv": "76c8799c0e3bc66235401ec99aaac6d1995bbcb243c9f8889073d27924143509"
+  },
+  "sources": {
+    "scripts/run_tabm_pilot.py": "3770344e0eae38b97f6e26481920f1385defafefedcb92c85173d0f751ccbf39",
+    "src/tabm_feature_adapter.py": "d18e240462b91f5bca5c96e4c0a6cc7311eb6d6ccee48e35cb45c79c706daa24",
+    "src/digit_key_target_encoder.py": "2f592cc287ad1baaedfe02e6ab9371056cd8f9151f160e261a3c59bd12566615",
+    "scripts/catboost_process_tree_watchdog.py": "558379ba022be24cb640a405cfa5bedbda0df1d17ad548bcab021fc83a8ae21f",
+    "src/catboost_digit_te.py": "559e7ce2204350d392dc64f7de6144a911119e70f3eb58507575a5b4729a0dce",
+    "src/catboost_digit_te_reporting.py": "737933ca18d519b1e5ddbb5ffc426a4563e2d39f73b8999673d2246cf5dc8797",
+    "tests/test_tabm_cv.py": "56ce3e70f0fb579a8e63f79c7418e9fb356d7661cfbef79bad811f6ba8692c41"
+  },
+  "notebook_before_sha256": "eb65e3deb76516097244eb22e1773e7cece870347b9876646b1536fdc798935e",
+  "packages": {
+    "anyio": "4.16.0",
+    "asttokens": "3.0.2",
+    "attrs": "26.1.0",
+    "bruitfm-course-project": "0.1.0",
+    "catboost": "1.2.10",
+    "certifi": "2026.10.23",
+    "charset-normalizer": "3.5.2",
+    "cloudpickle": "3.1.2",
+    "colorama": "0.4.6",
+    "comm": "0.2.3",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "debugpy": "1.8.22",
+    "decorator": "5.3.1",
+    "executing": "2.3.0",
+    "fastjsonschema": "2.22.2",
+    "filelock": "3.32.3",
+    "fonttools": "4.68.0",
+    "fsspec": "2026.7.0",
+    "graphviz": "0.21",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.28.1",
+    "idna": "3.20",
+    "iniconfig": "2.3.1",
+    "ipykernel": "7.4.0",
+    "ipython": "9.17.1",
+    "ipython-pygments-lexers": "1.1.1",
+    "jedi": "0.20.1",
+    "jinja2": "3.1.6",
+    "joblib": "1.6.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "jupyter-client": "8.10.0",
+    "jupyter-core": "5.9.1",
+    "kiwisolver": "1.5.1",
+    "lightgbm": "4.7.0",
+    "lxml": "6.1.3",
+    "markupsafe": "3.0.3",
+    "matplotlib": "3.11.2",
+    "matplotlib-inline": "0.2.2",
+    "mpmath": "1.3.0",
+    "narwhals": "2.27.1",
+    "nbformat": "5.11.1",
+    "nest-asyncio2": "1.7.4",
+    "networkx": "3.6.1",
+    "numpy": "2.5.4",
+    "obspy": "1.5.1",
+    "packaging": "26.3",
+    "pandas": "3.1.0",
+    "parso": "0.8.7",
+    "pillow": "13.0.0",
+    "pip": "26.2.2",
+    "platformdirs": "4.13.5",
+    "plotly": "7.1.0",
+    "pluggy": "1.7.0",
+    "prompt-toolkit": "3.0.53",
+    "psutil": "7.2.2",
+    "pure-eval": "0.2.4",
+    "pygments": "2.21.0",
+    "pyparsing": "3.3.3",
+    "pytest": "9.2.0",
+    "python-dateutil": "3.0.0",
+    "pyyaml": "6.0.3",
+    "pyzmq": "27.2.0",
+    "referencing": "0.37.0",
+    "requests": "2.34.2",
+    "rpds-py": "2026.9.1",
+    "rtdl-num-embeddings": "0.0.12",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "seaborn": "0.13.2",
+    "setuptools": "78.1.0",
+    "six": "1.17.0",
+    "sqlalchemy": "2.1.6",
+    "stack-data": "0.6.3",
+    "sympy": "1.14.0",
+    "tabm": "0.0.3",
+    "threadpoolctl": "3.7.0",
+    "tiskitpy": "2.3.1",
+    "torch": "2.14.1+cu130",
+    "tornado": "6.6",
+    "tqdm": "4.70.1",
+    "traitlets": "5.16.1",
+    "typing-extensions": "4.16.0",
+    "tzdata": "2026.5",
+    "urllib3": "2.8.0",
+    "wcwidth": "0.9.4",
+    "xarray": "2026.9.0",
+    "xgboost": "3.4.1"
+  },
+  "architecture": {
+    "arch_type": "tabm-mini",
+    "k": 8,
+    "n_blocks": 3,
+    "d_block": 256,
+    "dropout": 0.1,
+    "activation": "ReLU",
+    "d_out": 1,
+    "d_embedding": 16,
+    "max_bins": 32,
+    "ple_version": "B",
+    "ple_activation": false,
+    "start_scaling_init": "normal",
+    "learning_rate": 0.002,
+    "weight_decay": 0.0003,
+    "precision": "FP32",
+    "batch_size": 512,
+    "fallback_batch_size": 256,
+    "num_workers": 0,
+    "cpu_threads": 2,
+    "warmup_epochs": 2,
+    "timed_epochs": 5,
+    "learner_seed": 42
+  },
+  "training": {
+    "epoch_cap": 100,
+    "patience": 12,
+    "min_delta": 0,
+    "selection": "inner ROC-AUC maximum, earliest tie,1-based",
+    "outer_refit": "fresh same learner seed, exactly selected epochs; no V labels",
+    "batch": 512,
+    "eval_batch": 1024,
+    "loss": "mean BCE per head/sample",
+    "inference": "mean sigmoid probabilities",
+    "schedule": "constant",
+    "weights": null,
+    "resampling": null
+  },
+  "split_seeds": [
+    42,
+    2026
+  ],
+  "learner_seeds": [
+    42,
+    2909
+  ],
+  "order": [
+    {
+      "fit_id": "D2_split42_fold1_learner42_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold1_learner42_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split42_fold1_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold1_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split42_fold2_learner42_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold2_learner42_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split42_fold2_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold2_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split42_fold3_learner42_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold3_learner42_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split42_fold3_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split42_fold3_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold1_learner42_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold1_learner42_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold1_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 1,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold1_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 1,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold2_learner42_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold2_learner42_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold2_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 2,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold2_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 2,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold3_learner42_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold3_learner42_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D2_split2026_fold3_learner2909_inner",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 3,
+      "learner_seed": 2909,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D2_split2026_fold3_learner2909_outer",
+      "variant": "D2",
+      "split_seed": 2026,
+      "fold": 3,
+      "learner_seed": 2909,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D0_split42_fold1_learner42_inner",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D0_split42_fold1_learner42_outer",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D0_split42_fold2_learner42_inner",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D0_split42_fold2_learner42_outer",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D0_split42_fold3_learner42_inner",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D0_split42_fold3_learner42_outer",
+      "variant": "D0",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D1_split42_fold1_learner42_inner",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D1_split42_fold1_learner42_outer",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 1,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D1_split42_fold2_learner42_inner",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D1_split42_fold2_learner42_outer",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 2,
+      "learner_seed": 42,
+      "mode": "outer"
+    },
+    {
+      "fit_id": "D1_split42_fold3_learner42_inner",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "inner"
+    },
+    {
+      "fit_id": "D1_split42_fold3_learner42_outer",
+      "variant": "D1",
+      "split_seed": 42,
+      "fold": 3,
+      "learner_seed": 42,
+      "mode": "outer"
+    }
+  ],
+  "split_hashes": {
+    "42": {
+      "outer_train_1": "56e5a7ea2aaf27f09dd61bcd59684bb6057683f57599d84780abd899f1f42306",
+      "outer_valid_1": "a192655b8c5a91a164349e10d4a47a926e6a3d3c971e166e8e72e19fbe13a992",
+      "inner_train_1": "c3de2075b0787da5fffa69c6eb85098f12c89f62817f8dd305e5cfed74a682f4",
+      "inner_valid_1": "03dace5c9cbab21b776b99f8650f5aa333e83fbfa7c06f735b72cd7487d56748",
+      "outer_train_2": "1b6e7f6e4aa37af9077a57e277e2f84d8da069ba63eafedc9eda8adeec0be97e",
+      "outer_valid_2": "5c1bbbc4ddd6f8ac79adc517578c813b1802db6ea60cc9e10acd23e3dec7d1e6",
+      "inner_train_2": "1a9692a6de87bb7b94cf6f7c83998a3420b4e3c60855ed73a847a74962aafe1d",
+      "inner_valid_2": "8313cb1d3c3b4c209ee63c2ee8b123cf8128f439864099436efacfd539f0fb59",
+      "outer_train_3": "caf5d257a1ef5859e55cbe8afaef8e42fa0ff87c3568f18f33ab6b8e2c98f40f",
+      "outer_valid_3": "a78eb371342f77b9eb20c87e1a55dbdb46c4c479f101dd7cb32961309aa10418",
+      "inner_train_3": "58479c8025954bf0c70d52685db016d4904bcac2f3855757bbd78d8f0540c862",
+      "inner_valid_3": "150b0e59c6b9260d7553bf9e988af6a2d3f86fae22a617d305ae4815dc960bd9"
+    },
+    "2026": {
+      "outer_train_1": "2fb68556ea1719aac60ffa0495d265da5d44da431b771f920fe203d500f2cf9e",
+      "outer_valid_1": "055814614fd5367b9d6fa4026b920900842b637396e1ac681a54256832d4ede3",
+      "inner_train_1": "3d271484956c78a6ec1732bfc36cb446029b41d4387497d3abb3d031fa0644f1",
+      "inner_valid_1": "b7dc6277e74aa26812aaa4113089ea63263d9d87e83d01c4f7903d6ac5a730b3",
+      "outer_train_2": "0b38eb20b7e5aad9287ab9781d158f2484592bf208a43cb88ecec73a2e94cfa1",
+      "outer_valid_2": "1a63498332f7eb4dbcc2f83509f5a0254ea2fced2f5ca4e70f3b4962b5a105d2",
+      "inner_train_2": "72abdfc7c17f59a4fc8036ec7c581b611626d5b35401788193e574f6b285c675",
+      "inner_valid_2": "a77caa87b96042c153d9144fa30408a8ed29946fe84cc70ec122552056966fbe",
+      "outer_train_3": "489a0db27ef2ffc404a879ec257b053388fed67f9671426799709fc5ad413eca",
+      "outer_valid_3": "d9ccb73a42638b7e2e0889b944bdc6a197e84979985f13cc9468267f6999bed4",
+      "inner_train_3": "21b4dc71a4c86ca348b05b026141bc91ebc8fc4fc5843350609c3c18e9b07364",
+      "inner_valid_3": "148fe143d0ad3686ee0cf767344b5ed972c07bd36171f126cf19279df66a8558"
+    }
+  },
+  "variants": {
+    "D0": "24original, numeric scalar, one-hot, bool; no TE/PLE",
+    "D1": "42features TEscalar,noPLE",
+    "D2": "42features,PLE13,TE18scalar"
+  },
+  "preprocessing": "Exact Experiment10 encoder5fold/731/m20; I-only CF->J, independently T-only CF->V; train-only scaler/vocab/bins; cache keyed partition/protocol hash",
+  "primary": "D2=.5*D2_42+.5*D2_2909; primary=.5*A1+.5*D2",
+  "secondary": "D2 standalone; no candidate switching",
+  "ablation": "D0/D1/D2 learner42, split42; exploratory, capacity differs",
+  "gate": {
+    "mean_delta_each_seed_min": 0.0005,
+    "positive_folds_each_seed_min": 2,
+    "worst_fold_min": -0.001,
+    "complete_oof": true,
+    "valid_convergence": true
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "rng": 110731,
+    "strata": "fold,target within each split seed",
+    "estimator": "mean-fold paired delta",
+    "ci": "percentile95; conditional fixed predictions"
+  },
+  "diversity": {
+    "pair_samples_per_fold": 100000,
+    "rng": 120042
+  },
+  "accounting": {
+    "main_attempt_cap": 36,
+    "completed_main_fits": 36,
+    "D2": 24,
+    "D0": 6,
+    "D1": 6,
+    "full_size_profile_attempts": 2,
+    "profile_completed_fits": 1,
+    "profile_epochs": 1,
+    "extra_attempt_policy": "Infrastructure failure: stop, operational amendment required; never silently retry"
+  },
+  "resources": {
+    "available_ram_min_bytes": 2147483648,
+    "tree_rss_max_bytes": 3221225472,
+    "gpu_max_bytes": 4831838208,
+    "development_wall_cap_seconds": 86400,
+    "sequential": true,
+    "cpu_threads": 2,
+    "workers": 0,
+    "worker_heartbeat_seconds": 0.5,
+    "supervisor_poll_seconds": 0.25,
+    "fallback": "Only profile CUDA OOM once512->256, before all outer predictions; batch frozen for all main fits"
+  },
+  "recovery": "Completed fit metadata + checkpoint/prediction hashes verified and reused; incomplete fits not retried without amendment",
+  "failure": "Safe scoped shutdown; no score-driven stopping; cap100 without patience -> cap_hit_inconclusive, not converged; no extension"
+}

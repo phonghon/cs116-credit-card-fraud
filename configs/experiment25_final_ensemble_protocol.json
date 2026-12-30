@@ -1,0 +1,550 @@
+{
+  "experiment": 25,
+  "title": "Final Ensemble Selection, no training",
+  "dataset": {
+    "train_rows": 699960,
+    "test_rows": 299984,
+    "features": 24,
+    "id": "id",
+    "target": "is_fraud",
+    "train_sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "test_sha256": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "independent_examples": 699960,
+    "repeated_partitions": 2
+  },
+  "development_seeds": [
+    42,
+    2026
+  ],
+  "split_hashes": {
+    "42": {
+      "outer_train_1": "56e5a7ea2aaf27f09dd61bcd59684bb6057683f57599d84780abd899f1f42306",
+      "outer_valid_1": "a192655b8c5a91a164349e10d4a47a926e6a3d3c971e166e8e72e19fbe13a992",
+      "inner_train_1": "c3de2075b0787da5fffa69c6eb85098f12c89f62817f8dd305e5cfed74a682f4",
+      "inner_valid_1": "03dace5c9cbab21b776b99f8650f5aa333e83fbfa7c06f735b72cd7487d56748",
+      "outer_train_2": "1b6e7f6e4aa37af9077a57e277e2f84d8da069ba63eafedc9eda8adeec0be97e",
+      "outer_valid_2": "5c1bbbc4ddd6f8ac79adc517578c813b1802db6ea60cc9e10acd23e3dec7d1e6",
+      "inner_train_2": "1a9692a6de87bb7b94cf6f7c83998a3420b4e3c60855ed73a847a74962aafe1d",
+      "inner_valid_2": "8313cb1d3c3b4c209ee63c2ee8b123cf8128f439864099436efacfd539f0fb59",
+      "outer_train_3": "caf5d257a1ef5859e55cbe8afaef8e42fa0ff87c3568f18f33ab6b8e2c98f40f",
+      "outer_valid_3": "a78eb371342f77b9eb20c87e1a55dbdb46c4c479f101dd7cb32961309aa10418",
+      "inner_train_3": "58479c8025954bf0c70d52685db016d4904bcac2f3855757bbd78d8f0540c862",
+      "inner_valid_3": "150b0e59c6b9260d7553bf9e988af6a2d3f86fae22a617d305ae4815dc960bd9"
+    },
+    "2026": {
+      "outer_train_1": "2fb68556ea1719aac60ffa0495d265da5d44da431b771f920fe203d500f2cf9e",
+      "outer_valid_1": "055814614fd5367b9d6fa4026b920900842b637396e1ac681a54256832d4ede3",
+      "inner_train_1": "3d271484956c78a6ec1732bfc36cb446029b41d4387497d3abb3d031fa0644f1",
+      "inner_valid_1": "b7dc6277e74aa26812aaa4113089ea63263d9d87e83d01c4f7903d6ac5a730b3",
+      "outer_train_2": "0b38eb20b7e5aad9287ab9781d158f2484592bf208a43cb88ecec73a2e94cfa1",
+      "outer_valid_2": "1a63498332f7eb4dbcc2f83509f5a0254ea2fced2f5ca4e70f3b4962b5a105d2",
+      "inner_train_2": "72abdfc7c17f59a4fc8036ec7c581b611626d5b35401788193e574f6b285c675",
+      "inner_valid_2": "a77caa87b96042c153d9144fa30408a8ed29946fe84cc70ec122552056966fbe",
+      "outer_train_3": "489a0db27ef2ffc404a879ec257b053388fed67f9671426799709fc5ad413eca",
+      "outer_valid_3": "d9ccb73a42638b7e2e0889b944bdc6a197e84979985f13cc9468267f6999bed4",
+      "inner_train_3": "21b4dc71a4c86ca348b05b026141bc91ebc8fc4fc5843350609c3c18e9b07364",
+      "inner_valid_3": "148fe143d0ad3686ee0cf767344b5ed972c07bd36171f126cf19279df66a8558"
+    }
+  },
+  "OOF_registry": {
+    "A1_42": {
+      "model": "A1",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment10_digit_te\\oof_digit_te_seed42.csv",
+      "sha256": "400d305f0859e0f71c8d1428231046153b7eaa55dad4910ab72f9ad803c7912e",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "B3_42": {
+      "model": "B3",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment18_glm_initialized_lightgbm\\oof_B3_seed42.csv",
+      "sha256": "5bc7caf8f4ce4e340209cc952edd2fb50a1edbb795ca74c09980b61e8a19c85b",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "CAT_42": {
+      "model": "CAT",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment12_catboost\\resumed_20261115\\oof_catboost_seed42.csv",
+      "sha256": "bbe7e9825680bd736d38f85a766a8d5ca8c2a421697fe2b5a65a54661a56a3f2",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "TAB_42": {
+      "model": "TAB",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment13_tabm\\full_cv\\oof_d2_seed42.csv",
+      "sha256": "8ecb8cb0f69e527bdd6ea36df30856ded2a666248ba55760f38c1b1ddbb32858",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "X1_42": {
+      "model": "X1",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment19_xgboost_digit_te\\oof_X1_seed42.csv",
+      "sha256": "bbcedc90ade33ae707a3b3ad6b07b4289a3ac6a19dbac8daf184454b5317af61",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "G5_42": {
+      "model": "G5",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment20_plain_joint_glm\\oof_G_seed42.csv",
+      "sha256": "cbde10e1e410be3669fda3a515f4cc3eab75349d263606649d68822ac803f3e4",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "GB_42": {
+      "model": "GB",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment20_plain_joint_glm\\oof_GB_seed42.csv",
+      "sha256": "98dee76b78277c5a54dd014c062413e49679f79dbcad5e8ebbdd0771c975e9c5",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "CNN_42": {
+      "model": "CNN",
+      "seed": 42,
+      "path": "results\\evaluations\\experiment22_shared_digit_cnn\\oof_CNN_seed42.csv",
+      "sha256": "211eb67f6ef6ede73784fab6e1fa02f9283850940d71a4ed3c7e35a0fe99e97b",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "A1_2026": {
+      "model": "A1",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment10_digit_te\\oof_digit_te_seed2026.csv",
+      "sha256": "76c8799c0e3bc66235401ec99aaac6d1995bbcb243c9f8889073d27924143509",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "B3_2026": {
+      "model": "B3",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment18_glm_initialized_lightgbm\\oof_B3_seed2026.csv",
+      "sha256": "a03748cbd7117b4a4ef04e90d6c071fbc55f68bc96afb2ebcea8ca8f34e5a299",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "CAT_2026": {
+      "model": "CAT",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment12_catboost\\resumed_20261115\\oof_catboost_seed2026.csv",
+      "sha256": "56ece5eaaaefa00b8ddd98790bfddba6f7399dd519cad4e8d24f0b089dad2ce3",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "TAB_2026": {
+      "model": "TAB",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment13_tabm\\full_cv\\oof_d2_seed2026.csv",
+      "sha256": "50a489265951146779e01a8cf53016be82a83d8ee367a03680c8b0583654bcef",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "X1_2026": {
+      "model": "X1",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment19_xgboost_digit_te\\oof_X1_seed2026.csv",
+      "sha256": "56a3efe6e63c3d57129b55e0742128fbf6d6352d6de5f8f288750f5361d4bbc7",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "G5_2026": {
+      "model": "G5",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment20_plain_joint_glm\\oof_G_seed2026.csv",
+      "sha256": "c2680c53b621dc2319432b846c4a8482a01ef04c30feb9671672dfcbd572f1d1",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "GB_2026": {
+      "model": "GB",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment20_plain_joint_glm\\oof_GB_seed2026.csv",
+      "sha256": "f7f05efa8c36e08c6ed17012439e5152f49a637905dcde5a7ea574f99d9bf1a5",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    },
+    "CNN_2026": {
+      "model": "CNN",
+      "seed": 2026,
+      "path": "results\\evaluations\\experiment22_shared_digit_cnn\\oof_CNN_seed2026.csv",
+      "sha256": "47a48c65278b69215df73523cc6c7e9b29c890ffd4d92603cb6ac126683f4995",
+      "expected_rows": 699960,
+      "positive_class": "is_fraud=1",
+      "self_generated": true
+    }
+  },
+  "baseline": {
+    "recipe": "R21-01",
+    "weights": {
+      "GB": 0.75,
+      "B3": 0.25
+    },
+    "space": "clipped logit",
+    "epsilon": 1e-06,
+    "reference_mean_AUC": {
+      "42": 0.9501737156,
+      "2026": 0.9501590415
+    },
+    "tolerance": 1e-10,
+    "Public_score_user_reported": 0.95098,
+    "Public_is_selector_input": false
+  },
+  "E21_recipes": {
+    "R21-01": {
+      "GB": 0.75,
+      "B3": 0.25
+    },
+    "R21-02": {
+      "GB": 0.5,
+      "B3": 0.5
+    },
+    "R21-03": {
+      "GB": 0.5,
+      "CAT": 0.25,
+      "TAB": 0.25
+    },
+    "R21-04": {
+      "GB": 0.6,
+      "CAT": 0.2,
+      "TAB": 0.2
+    },
+    "R21-05": {
+      "GB": 0.5,
+      "B3": 0.25,
+      "CAT": 0.125,
+      "TAB": 0.125
+    },
+    "R21-06": {
+      "GB": 0.5,
+      "G5": 0.25,
+      "CAT": 0.25
+    },
+    "R21-07": {
+      "GB": 0.65,
+      "CAT": 0.2,
+      "X1": 0.15
+    },
+    "R21-08": {
+      "GB": 0.6,
+      "CAT": 0.2,
+      "TAB": 0.1,
+      "X1": 0.1
+    }
+  },
+  "candidate_allowlist": {
+    "R21-01": {
+      "original_recipe_ID": "R21-01",
+      "source": "E21",
+      "formula": {
+        "GB": 0.75,
+        "B3": 0.25
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-02": {
+      "original_recipe_ID": "R21-02",
+      "source": "E21",
+      "formula": {
+        "GB": 0.5,
+        "B3": 0.5
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-03": {
+      "original_recipe_ID": "R21-03",
+      "source": "E21",
+      "formula": {
+        "GB": 0.5,
+        "CAT": 0.25,
+        "TAB": 0.25
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-04": {
+      "original_recipe_ID": "R21-04",
+      "source": "E21",
+      "formula": {
+        "GB": 0.6,
+        "CAT": 0.2,
+        "TAB": 0.2
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-05": {
+      "original_recipe_ID": "R21-05",
+      "source": "E21",
+      "formula": {
+        "GB": 0.5,
+        "B3": 0.25,
+        "CAT": 0.125,
+        "TAB": 0.125
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-06": {
+      "original_recipe_ID": "R21-06",
+      "source": "E21",
+      "formula": {
+        "GB": 0.5,
+        "G5": 0.25,
+        "CAT": 0.25
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-07": {
+      "original_recipe_ID": "R21-07",
+      "source": "E21",
+      "formula": {
+        "GB": 0.65,
+        "CAT": 0.2,
+        "X1": 0.15
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R21-08": {
+      "original_recipe_ID": "R21-08",
+      "source": "E21",
+      "formula": {
+        "GB": 0.6,
+        "CAT": 0.2,
+        "TAB": 0.1,
+        "X1": 0.1
+      },
+      "space": "clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json",
+      "status": "verified"
+    },
+    "R22-A": {
+      "original_recipe_ID": "R22-A",
+      "source": "E22",
+      "formula": "expit(.90*logit(clip(R21_probability))+.10*logit(clip(CNN)))",
+      "space": "nested clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment22_shared_digit_cnn/frozen_protocol.json",
+      "source_function": "src/shared_digit_cnn.py:frozen_blends",
+      "status": "verified"
+    },
+    "R22-B": {
+      "original_recipe_ID": "R22-B",
+      "source": "E22",
+      "formula": "expit(.75*logit(clip(R21_probability))+.25*logit(clip(CNN)))",
+      "space": "nested clipped logit epsilon1e-6",
+      "recipe_verified": true,
+      "promotion_eligible": true,
+      "source_configuration": "results/evaluations/experiment22_shared_digit_cnn/frozen_protocol.json",
+      "source_function": "src/shared_digit_cnn.py:frozen_blends",
+      "status": "verified"
+    },
+    "R22-C": {
+      "original_recipe_ID": "R22-C",
+      "source": "E22",
+      "formula": "Fold-local .75*midrank(R21)+.25*midrank(CNN), ranks=(rank-.5)/n",
+      "space": "fold-local rank diagnostic",
+      "recipe_verified": true,
+      "promotion_eligible": false,
+      "source_configuration": "results/evaluations/experiment22_shared_digit_cnn/frozen_protocol.json",
+      "source_function": "src/shared_digit_cnn.py:frozen_blends",
+      "status": "verified_diagnostic_only"
+    }
+  },
+  "metrics": {
+    "primary": "Arithmetic mean of three outer-fold ROC-AUC, separately for seed42/2026",
+    "secondary": "Mean-fold Average Precision",
+    "diagnostic": "Pooled OOF AUC/AP, never pooled across seeds",
+    "score_direction": "Higher means fraud; never auto-flipped",
+    "precision": "float64 without downcast",
+    "variability": "Sample SD, ddof1, descriptive not independent-fold uncertainty"
+  },
+  "diversity": {
+    "correlations": [
+      "Spearman",
+      "Kendall tau-b",
+      "Pearson secondary"
+    ],
+    "scope": "All9 models including R21, each seed/fold, all/positive/negative targets",
+    "pairs_per_fold": 200000,
+    "pair_seed_formula": "250913+seed*10+fold",
+    "shared_pair_IDs": true,
+    "pair_sampling": "IID positive/negative draws with replacement within fixed fold",
+    "MC_interval": "Normal mean-credit-difference Monte Carlo interval, not generalization CI"
+  },
+  "bootstrap": {
+    "candidates": [
+      "R21-02",
+      "R21-03",
+      "R21-04",
+      "R21-05",
+      "R21-06",
+      "R21-07",
+      "R21-08",
+      "R22-A",
+      "R22-B"
+    ],
+    "replicates": 1000,
+    "root_seed": 250731,
+    "RNG": "PCG64 SeedSequence([250731,development_seed])",
+    "strata": "Outer fold x target, preserve exact original stratum sizes",
+    "pairing": "Same multinomial row multiplicities for every challenger and incumbent",
+    "statistic": "Mean of three paired fold AUC differences",
+    "percentiles": [
+      0.025,
+      0.975
+    ],
+    "checkpoint_every": 50,
+    "weighted_auc": "Exact expanded-sample tie-aware AUC via rank-code bincounts",
+    "selection_bias_corrected": false,
+    "simultaneous_CIs": false
+  },
+  "promotion": {
+    "strict_mean_delta_each_seed": 0.0005,
+    "strict_positive_folds_each_seed": 2,
+    "worst_fold_delta_min": -0.001,
+    "integrity_required": true,
+    "full_data_reproducibility_required": true,
+    "convergence_required": true,
+    "exploratory": "Both seed gains positive; >=4/6positive folds; sum(gains)-max(gain)>0; worst>=-.001",
+    "small_gains_never_auto_promoted": true,
+    "R22_C_promotable": false,
+    "CNN_cap_hit_inner_fits": 3,
+    "CNN_convergence_unresolved": true
+  },
+  "tie_break": [
+    "Larger minimum of two seed-level gains",
+    "More positive folds",
+    "Better worst-fold gain",
+    "Fewer learned physical predictors as complexity proxy, not runtime estimate",
+    "Existing verified full-data bundle",
+    "Prefer incumbent if equivalent, deterministic recipe ID last"
+  ],
+  "default_finalist": "R21-01",
+  "resources": {
+    "compute_threads": 2,
+    "sequential": true,
+    "minimum_available_RAM": null,
+    "RSS_limit": null,
+    "runtime_limit": null,
+    "paging_allowed": true,
+    "no_GPU_training": true
+  },
+  "restrictions": {
+    "model_fits": 0,
+    "HPO": false,
+    "new_weights": false,
+    "new_model_families": false,
+    "new_submissions": false,
+    "external_acquisition": false,
+    "confirmation_seed_accessed": false,
+    "E26_executed": false
+  },
+  "package_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "psutil": "7.2.2",
+    "lightgbm": "4.7.0",
+    "nbformat": "5.11.1",
+    "jupyter-client": "8.10.0"
+  },
+  "inputs": {
+    "results\\evaluations\\experiment10_digit_te\\oof_digit_te_seed42.csv": "400d305f0859e0f71c8d1428231046153b7eaa55dad4910ab72f9ad803c7912e",
+    "results\\evaluations\\experiment18_glm_initialized_lightgbm\\oof_B3_seed42.csv": "5bc7caf8f4ce4e340209cc952edd2fb50a1edbb795ca74c09980b61e8a19c85b",
+    "results\\evaluations\\experiment12_catboost\\resumed_20261115\\oof_catboost_seed42.csv": "bbe7e9825680bd736d38f85a766a8d5ca8c2a421697fe2b5a65a54661a56a3f2",
+    "results\\evaluations\\experiment13_tabm\\full_cv\\oof_d2_seed42.csv": "8ecb8cb0f69e527bdd6ea36df30856ded2a666248ba55760f38c1b1ddbb32858",
+    "results\\evaluations\\experiment19_xgboost_digit_te\\oof_X1_seed42.csv": "bbcedc90ade33ae707a3b3ad6b07b4289a3ac6a19dbac8daf184454b5317af61",
+    "results\\evaluations\\experiment20_plain_joint_glm\\oof_G_seed42.csv": "cbde10e1e410be3669fda3a515f4cc3eab75349d263606649d68822ac803f3e4",
+    "results\\evaluations\\experiment20_plain_joint_glm\\oof_GB_seed42.csv": "98dee76b78277c5a54dd014c062413e49679f79dbcad5e8ebbdd0771c975e9c5",
+    "results\\evaluations\\experiment22_shared_digit_cnn\\oof_CNN_seed42.csv": "211eb67f6ef6ede73784fab6e1fa02f9283850940d71a4ed3c7e35a0fe99e97b",
+    "results\\evaluations\\experiment10_digit_te\\oof_digit_te_seed2026.csv": "76c8799c0e3bc66235401ec99aaac6d1995bbcb243c9f8889073d27924143509",
+    "results\\evaluations\\experiment18_glm_initialized_lightgbm\\oof_B3_seed2026.csv": "a03748cbd7117b4a4ef04e90d6c071fbc55f68bc96afb2ebcea8ca8f34e5a299",
+    "results\\evaluations\\experiment12_catboost\\resumed_20261115\\oof_catboost_seed2026.csv": "56ece5eaaaefa00b8ddd98790bfddba6f7399dd519cad4e8d24f0b089dad2ce3",
+    "results\\evaluations\\experiment13_tabm\\full_cv\\oof_d2_seed2026.csv": "50a489265951146779e01a8cf53016be82a83d8ee367a03680c8b0583654bcef",
+    "results\\evaluations\\experiment19_xgboost_digit_te\\oof_X1_seed2026.csv": "56a3efe6e63c3d57129b55e0742128fbf6d6352d6de5f8f288750f5361d4bbc7",
+    "results\\evaluations\\experiment20_plain_joint_glm\\oof_G_seed2026.csv": "c2680c53b621dc2319432b846c4a8482a01ef04c30feb9671672dfcbd572f1d1",
+    "results\\evaluations\\experiment20_plain_joint_glm\\oof_GB_seed2026.csv": "f7f05efa8c36e08c6ed17012439e5152f49a637905dcde5a7ea574f99d9bf1a5",
+    "results\\evaluations\\experiment22_shared_digit_cnn\\oof_CNN_seed2026.csv": "47a48c65278b69215df73523cc6c7e9b29c890ffd4d92603cb6ac126683f4995",
+    "data/raw/train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "data/raw/test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "data/raw/sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa",
+    "configs/experiment10_digit_te_protocol.json": "2cd7b3c07bede9f3cd8fb224bd829e32ee001e6ac9d3251b85a36d5748a1eb52",
+    "results/evaluations/stage2/cv_splits.npz": "4476079fa150b2dde90e48bd0338f860e8bb417233ce45717c88350552ba849b",
+    "results/evaluations/stage3a/cv_splits_seed2026.npz": "a3556c66cf3c0bbfae7dd9673729a5c8a51117cbec038970e85fb1ca795526f6",
+    "results/evaluations/experiment24_original_data/final_validation.json": "c2fd26220ff71d83a4da921664c0fdd51ce8f9aad12fe69f5086b3b50ad975ae",
+    "results/evaluations/experiment24_original_data/experiment25_handoff.md": "adaee24fb62407800560122154a0034fdc9a20d6e23774293dda5f6f2948b554",
+    "results/evaluations/experiment24_original_data/oof_inventory_verified.csv": "facdb21d9acb753c1a54f386689823f4c5d9ed9ca4e7698b018c5e33c4fb5d95",
+    "results/evaluations/experiment21_self_generated_ensemble/frozen_protocol.json": "b977ea1007be567dcc0796951325915c4e5e07cdbac464fe1f1e5f8c816fe50c",
+    "results/evaluations/experiment21_self_generated_ensemble/frozen_ensemble_recipes.json": "c72fc2f76934467688b555b15a756eec79a161d8de3138b15eb0ed69255282e8",
+    "results/evaluations/experiment21_self_generated_ensemble/model_registry.csv": "cc8c29b3d23215b88293f0bc49b59224eb67082ebfee13c9ed2713fd8701d56a",
+    "results/evaluations/experiment21_self_generated_ensemble/full_model_availability.json": "67f612fa266c47f9ebd2e252655e5474521b8d518dc0f4f3b5b48b4bc10844cb",
+    "results/evaluations/experiment22_shared_digit_cnn/frozen_protocol.json": "f5f2fa63a951b1fcbabd1fe17023da9c04d3324447b4df66336533b50c3842c5",
+    "results/evaluations/experiment22_shared_digit_cnn/completion_measurements.json": "89646891543778ffcfa723eb4fb8bab1fd58dd9956eec52615f85ddb2c0dc199",
+    "src/self_generated_ensemble.py": "68d74c4221ab3e014d0af65cdc9ba08c86d936b17a32854543fe2adb2fa13f72",
+    "src/shared_digit_cnn.py": "5db1a8db046ed4654d4e0403217ca3e8074c2738ab647a728426c873a3bc51ae",
+    "src/r21_frozen_inference.py": "20450a0992c12e8cf17ca82f02f97e91fd56332c468dede568ec5d159eb64308",
+    "configs\\experiment10_digit_te_protocol.json": "2cd7b3c07bede9f3cd8fb224bd829e32ee001e6ac9d3251b85a36d5748a1eb52",
+    "results\\evaluations\\experiment18_glm_initialized_lightgbm\\frozen_protocol.json": "d18c2ef305177119c7a6431831f8c17bb60e518d4a52e6e024a0603c5c4abf61",
+    "configs\\experiment12_catboost_protocol.json": "01bc18054c4239828d201f84849885ff6b44fb76b7834900ea0b89f7f1910774",
+    "configs\\experiment13_tabm_protocol.json": "968aaf915cdb4ed17a2549eee54316edefa48d21e3a84f80f7580a63e1c1e0a6",
+    "results\\evaluations\\experiment19_xgboost_digit_te\\frozen_protocol.json": "5ced7f78cfa18ad2a2f0943c6895a88f614d275552046e014c386f5b5ab10616",
+    "results\\evaluations\\experiment20_plain_joint_glm\\frozen_protocol.json": "96e3e3920ab01d5eb94bf9a0e3ae5248854c91899430f846a132beb7837afc70"
+  },
+  "code_sha256": {
+    "scripts/run_final_ensemble_selection.py": "7db999e1626b5dc9e53c6aa6c3ad3ff4d49e33cd9f2257b4a6471b786047a68d",
+    "src/final_ensemble_core.py": "064dd7221eb4926c99c88ed09732b4713f741f3bee45f8458ed45b8e900327c9",
+    "src/final_ensemble_analysis.py": "da133ec9dd11e1a95c9358fe122f44636fe2cdee1a9ceb04f8487254079586ed",
+    "src/final_ensemble_readiness.py": "0f8cfe43261312c78651768723b5de7a20135cfe0cdd24b411208e7fc2954e13",
+    "src/final_ensemble_reporting.py": "036c65e5eec54af1ad0426ce7730513c7c5211057590e4a854b00d3b0d2871f7",
+    "tests/test_final_ensemble_selection.py": "05baba7d86196078905d2e79796b129c9ba7bca48de63f1311a76ebda90934aa"
+  },
+  "historical_snapshot_sha256": "8fb36403c28e48e9e5fc9a0411475e81e246c745cc31adb4bb945f081da0f905"
+}

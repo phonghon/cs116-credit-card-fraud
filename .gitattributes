@@ -1,0 +1,2 @@
+# Preserve exact file bytes for experiment manifests that check SHA-256.
+* -text

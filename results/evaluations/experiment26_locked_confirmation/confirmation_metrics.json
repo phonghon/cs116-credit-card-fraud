@@ -1,0 +1,36 @@
+{
+  "finalist": "R21-01",
+  "seed": 3407,
+  "rows": 699960,
+  "models": {
+    "GB": {
+      "mean_fold_AUC": 0.9501074425146588,
+      "mean_fold_AP": 0.5292633295259922,
+      "worst_fold_AUC": 0.9475391786585187,
+      "fold_AUC_sample_SD": 0.0022487133262418624,
+      "pooled_OOF_AUC": 0.9500672855825719,
+      "pooled_OOF_AP": 0.5293089816333655
+    },
+    "B3": {
+      "mean_fold_AUC": 0.94932257887224,
+      "mean_fold_AP": 0.525022497408326,
+      "worst_fold_AUC": 0.9465544185855838,
+      "fold_AUC_sample_SD": 0.0024170327905578305,
+      "pooled_OOF_AUC": 0.94928313376281,
+      "pooled_OOF_AP": 0.52503859451657
+    },
+    "R21": {
+      "mean_fold_AUC": 0.9502752311590031,
+      "mean_fold_AP": 0.5298902463335725,
+      "worst_fold_AUC": 0.9476165804987063,
+      "fold_AUC_sample_SD": 0.0023245342645381445,
+      "pooled_OOF_AUC": 0.9502350554387772,
+      "pooled_OOF_AP": 0.5299232419148828
+    }
+  },
+  "confirmation_minus_mean_development_AUC": 0.00010885262460080813,
+  "technical_score_threshold": null,
+  "pooled_diagnostic_only": true,
+  "independent_datasets": 1,
+  "no_selection_or_tuning": true
+}

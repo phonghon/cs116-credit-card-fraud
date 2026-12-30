@@ -1,0 +1,64 @@
+{
+  "status": "draft_not_frozen_not_executed",
+  "reference": "S2 original24, Stage4A1 procedure",
+  "candidate": "A1 fixed42 features, Experiment10 procedure",
+  "candidate_protocol_sha256": "2cd7b3c07bede9f3cd8fb224bd829e32ee001e6ac9d3251b85a36d5748a1eb52",
+  "full_training_protocol_sha256": "5dadf430dddb946b5ab0ebbe8723433e274d3ef8a09b95944903782369449147",
+  "proposed_outer_seed": 3407,
+  "n_splits": 3,
+  "shuffle": true,
+  "inner_validation_fraction": 0.2,
+  "inner_seed_rule": "outer_seed + fold_number",
+  "encoder": {
+    "folds": 5,
+    "seed": 731,
+    "smoothing": 20,
+    "fit_scope": "Inner training complement-only CF then outer training CF separately"
+  },
+  "rounds": "Each model/fold uses inner early stopping6000/200 then outer refit; neither full-data final rounds used",
+  "full_data_rounds_used": false,
+  "primary_metric": "Mean paired outer-fold Delta ROC-AUC",
+  "secondary": [
+    "AP",
+    "pooled OOF AUC/AP",
+    "convergence",
+    "resources"
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 110731,
+    "paired": true,
+    "stratified_by": [
+      "outer_fold",
+      "target"
+    ],
+    "same_resampled_rows_for_both_models": true,
+    "estimator": "Mean of3 fold-level paired AUC differences",
+    "interval": "95% percentile CI2.5/97.5",
+    "role": "Diagnostic, not extra post-hoc selection threshold",
+    "limitation": "Conditional on fitted predictions; row resampling does not capture retraining variability/dependent training folds"
+  },
+  "practical_gate": {
+    "mean_delta_auc_min": 0.0005,
+    "positive_folds_min": 2,
+    "worst_fold_delta_min": -0.001,
+    "valid_convergence": true,
+    "no_methodological_failure": true
+  },
+  "model_selection": "Gate pass => robustness-supported finalist for explicit later decision, not independent-test verified winner; otherwise retain original S2",
+  "failure": "Stop technical/resource/cap/leakage failures, preserve evidence; no key/smoothing/weight retries on confirmation labels",
+  "locking": "After permitted development ends, freeze separate confirmation protocol and code/data/finalist checksums before creating splits; draft is not execution authorization",
+  "resource_limits": {
+    "threads": 2,
+    "device": "cpu",
+    "sequential": true,
+    "minimum_start_available_mib": 1536,
+    "minimum_phase_available_mib": 1024,
+    "max_rss_mib": 2048,
+    "active_wall_budget_seconds": 2700
+  },
+  "execute": false,
+  "split_indices_created": false,
+  "metrics_computed": false,
+  "warning": "Same labelled rows/new seed is robustness confirmation, not independent test"
+}

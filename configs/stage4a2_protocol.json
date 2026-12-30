@@ -1,0 +1,108 @@
+{
+  "experiment_id": "Stage4A2_targeted_risk_interactions",
+  "version": 1,
+  "locked_at_utc": "2026-11-14T10:51:13.103889+00:00",
+  "objective": "Đánh giá hai risk interactions như một nhóm bằng paired OOF ROC-AUC",
+  "hypotheses": {
+    "H1": "CVV retry có thể phụ thuộc merchant mới",
+    "H2": "Velocity có thể phụ thuộc txn count 24h"
+  },
+  "original_features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "new_features": {
+    "cvv_x_newmerchant": "float64(cvv_retry_count) * float64(is_new_merchant)",
+    "velocity_x_count24": "float64(velocity_score) * float64(txn_count_last_24h)"
+  },
+  "reference": "S2 Stage4A1, tái sử dụng OOF; không train lại A0",
+  "parameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "n_estimators": 6000,
+    "learning_rate": 0.05,
+    "num_leaves": 4,
+    "max_depth": 2,
+    "min_child_samples": 50,
+    "colsample_bytree": 1.0,
+    "subsample": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 127,
+    "n_jobs": 2,
+    "device_type": "cpu",
+    "deterministic": true,
+    "force_col_wise": true,
+    "histogram_pool_size": 128,
+    "verbosity": -1,
+    "importance_type": "gain",
+    "random_state": 42
+  },
+  "outer_seeds": [
+    42,
+    2026
+  ],
+  "validation": "Dùng nguyên outer/inner indices Stage2/3A, 3 folds/seed; vocabulary fit inner train rồi outer train riêng",
+  "early_stopping_rounds": 200,
+  "rounds_cap": 6000,
+  "final_rounds_2249_used": false,
+  "primary_metric": "ROC-AUC",
+  "selection": {
+    "mean_delta_auc_min_each_seed": 0.0005,
+    "positive_folds_min_each_seed": 2,
+    "minimum_fold_delta_auc": -0.001,
+    "require_valid_convergence": true,
+    "require_valid_methodology": true,
+    "fallback": "Giữ A0 nếu không đạt toàn bộ điều kiện trên cả hai seeds",
+    "practical_not_significance_test": true
+  },
+  "convergence": "Tái sử dụng Stage4A1: capture early stop trước cap; cap-limited hoặc unknown stop không đủ điều kiện giữ A1; không tự nâng budget",
+  "resource_limits": {
+    "threads": 2,
+    "device": "cpu",
+    "sequential": true,
+    "minimum_start_available_mib": 1536,
+    "minimum_phase_available_mib": 1024,
+    "memory_sampling_seconds": 0.2
+  },
+  "learner_seed": 42,
+  "inner_seed_rule": "outer_seed + fold_number",
+  "scope": {
+    "allowed": "Đúng một A1=26 features, 6 outer evaluations; hai interactions là một nhóm, không ablation riêng",
+    "forbidden": [
+      "HPO",
+      "A2/A3",
+      "feature khác",
+      "external data",
+      "model diversity",
+      "ensemble",
+      "third seed",
+      "full-data training",
+      "candidate submission",
+      "LB/test-driven selection"
+    ]
+  },
+  "oof_diagnostics": "Chỉ mô tả CVV×merchant và fixed bins velocity/count với n/positive counts; không chọn thêm feature hoặc điều chỉnh protocol",
+  "limitations": "Outer folds đã xem trước; hai seeds/folds không độc lập. Gain importance không chứng minh feature hữu ích; quyết định bằng paired outer ROC-AUC."
+}

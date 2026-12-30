@@ -1,0 +1,32 @@
+{
+  "status": "locked",
+  "scope": "Local research decision for the public/self-trained ensemble follow-up (E28–E29)",
+  "score_source": "User-reported Kaggle submissions and screenshots; Public ROC-AUC at displayed precision",
+  "public_reference": {
+    "file": "results/evaluations/public_blend_diagnostic_20261130/inputs/dennis.csv",
+    "sha256": "742eb5d06a9d34f2fd4e065f5afd2410a0f3400ef39175c835a109f05fde0a4d",
+    "public_auc": 0.95794
+  },
+  "tied_experimental_blend": {
+    "file": "results/evaluations/experiment28_rank_ensemble_followup/P02_dennis_zones_top10_own05.csv",
+    "sha256": "c00c0f1e77fe5d2fa9c0e23593c7d0c72d7f021b75a322a3f0ff9ee7ad489064",
+    "public_auc": 0.95794
+  },
+  "other_scored_blend": {
+    "file": "results/evaluations/experiment28_rank_ensemble_followup/P04_dennis_top10_rank_logit_own10.csv",
+    "sha256": "cb096241ff789c6d439b1149da5b8096aea6b219f5f649307d0d2107f28d9f3e",
+    "public_auc": 0.95792
+  },
+  "self_trained_prediction_reference": {
+    "file": "results/evaluations/r21_zero_fraud_zones_diagnostic/R21_01_Z1_Z6.csv",
+    "sha256": "5de81d7544a5a4138dda668294c865e4d7826d89a688d67aa51d64d6b2cb8cba",
+    "public_auc": 0.95104,
+    "postprocessing": "Published Z1–Z6 rule applied to self-trained R21-01 predictions"
+  },
+  "reason": "The public pack was sufficient for fixed paired OOF diagnostics. No logit recipe passed the E29 selection gate. The prob-field result was exploratory and the public asset did not establish the generation procedure or fold lineage. P02 tied Dennis at displayed Public precision.",
+  "reopen_if": [
+    "The producer of oof_prob or equivalent evidence verifies the calibration, zeroing and fold lineage",
+    "A complementary prediction source has verifiable OOF and matched test predictions"
+  ],
+  "kaggle_action": "Local record only"
+}

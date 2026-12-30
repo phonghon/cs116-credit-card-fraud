@@ -1,0 +1,620 @@
+{
+  "experiment": 26,
+  "finalist": "R21-01",
+  "E25_protocol_sha256": "8a92a77530f5dad014ed27bb9bc5ed03b1498d43c92e492db2233795f93da629",
+  "weights": {
+    "GB": 0.75,
+    "B3": 0.25
+  },
+  "epsilon": 1e-06,
+  "blend": "0.75 scipy.special.logit(clipped GB probability)+0.25 scipy.special.logit(clipped B3 probability)",
+  "split_definition": {
+    "n_splits": 3,
+    "seed": 3407,
+    "inner_validation_fraction": 0.2
+  },
+  "split_files": {
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\canonical_ids.npy": "fa744c1b66ce25331fd53b2668ca5f500dbf7456fba9b8894daefb54fdf9ed9c",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_1.npy": "c1636f25c766fdb21d99655a9b2ddee3e4cee0d2d910bd2a95d79a36afe6d029",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_1_ids.npy": "c1636f25c766fdb21d99655a9b2ddee3e4cee0d2d910bd2a95d79a36afe6d029",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_2.npy": "aafa4fdf47d4bab12801fdaeaa7eca4ac75d3c94314b9121fc704126981d8c31",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_2_ids.npy": "aafa4fdf47d4bab12801fdaeaa7eca4ac75d3c94314b9121fc704126981d8c31",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_3.npy": "97de9f065840a7945725455340eb6d3653149c9c696a88f2725afddb24dd5c6b",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_train_3_ids.npy": "97de9f065840a7945725455340eb6d3653149c9c696a88f2725afddb24dd5c6b",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_1.npy": "81f9af96073fb0c0f441f0643a71d18fbb64016ce3b958144b66d829b55f519d",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_1_ids.npy": "81f9af96073fb0c0f441f0643a71d18fbb64016ce3b958144b66d829b55f519d",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_2.npy": "597aceb44e98bd5260d63e117140e2fe957dfc3995db02dce36702a90909664a",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_2_ids.npy": "597aceb44e98bd5260d63e117140e2fe957dfc3995db02dce36702a90909664a",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_3.npy": "ed5f5dac1c0e5ccb26451a72b2c222ad9003c5d8de03c8b1ee54b0fa94acca63",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\inner_valid_3_ids.npy": "ed5f5dac1c0e5ccb26451a72b2c222ad9003c5d8de03c8b1ee54b0fa94acca63",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_1.npy": "d32c1c7cc3f3e5c760148799de0fab16595b7ddf0f7eebc9a1d32ba65a1c8ddb",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_1_ids.npy": "d32c1c7cc3f3e5c760148799de0fab16595b7ddf0f7eebc9a1d32ba65a1c8ddb",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_2.npy": "9b4f77f0b9aad509240fb7ab5e8490080b0fed616ea5c5fa23047d061c0388ce",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_2_ids.npy": "9b4f77f0b9aad509240fb7ab5e8490080b0fed616ea5c5fa23047d061c0388ce",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_3.npy": "0408ed8f91e9350b4e92e4e57cb923c4ad0def2f629f6c4b7df7f07ef2bc9102",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_train_3_ids.npy": "0408ed8f91e9350b4e92e4e57cb923c4ad0def2f629f6c4b7df7f07ef2bc9102",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_1.npy": "3e83afde84c91c3ee0f96af4f60da195f1ad767cb3b0543f592ff4428e4407fd",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_1_ids.npy": "3e83afde84c91c3ee0f96af4f60da195f1ad767cb3b0543f592ff4428e4407fd",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_2.npy": "ec2726d2db61efae62e7bb12f6a327eef5ea432e338ae4286858cd0f34557957",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_2_ids.npy": "ec2726d2db61efae62e7bb12f6a327eef5ea432e338ae4286858cd0f34557957",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_3.npy": "7b93f0132095841e0771789618096f9a7ac7c92d7e32e0cd86e56fc253c16173",
+    "results\\evaluations\\experiment26_locked_confirmation\\split_indices\\outer_valid_3_ids.npy": "7b93f0132095841e0771789618096f9a7ac7c92d7e32e0cd86e56fc253c16173"
+  },
+  "split_manifest_sha256": "09b0bf503384be77589638a1c9d2e0d842b05765347e9599e88bc7ddceaa7f30",
+  "original_features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "tree_features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt",
+    "digit_te__amount_usd__integer",
+    "digit_te__amount_usd__tenths",
+    "digit_te__amount_usd__cents",
+    "digit_te__hours_since_last_txn__integer",
+    "digit_te__hours_since_last_txn__tenths",
+    "digit_te__hours_since_last_txn__cents",
+    "digit_te__distance_from_home_km__integer",
+    "digit_te__distance_from_home_km__tenths",
+    "digit_te__distance_from_home_km__cents",
+    "digit_te__account_balance_usd__integer",
+    "digit_te__account_balance_usd__tenths",
+    "digit_te__account_balance_usd__cents",
+    "digit_te__velocity_score__integer",
+    "digit_te__velocity_score__tenths",
+    "digit_te__velocity_score__cents",
+    "digit_te__merchant_risk_score__integer",
+    "digit_te__merchant_risk_score__tenths",
+    "digit_te__merchant_risk_score__cents"
+  ],
+  "GB": {
+    "GLM": {
+      "smoothing": 50,
+      "log1p": true,
+      "C": 0.01,
+      "joint": true,
+      "solver": "lbfgs",
+      "max_iter": 3000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 42
+    },
+    "registry": [
+      {
+        "name": "value__amount_usd",
+        "source": "amount_usd",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__hours_since_last_txn",
+        "source": "hours_since_last_txn",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__txn_count_last_24h",
+        "source": "txn_count_last_24h",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__distance_from_home_km",
+        "source": "distance_from_home_km",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__card_age_months",
+        "source": "card_age_months",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__customer_age",
+        "source": "customer_age",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__account_balance_usd",
+        "source": "account_balance_usd",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__cvv_retry_count",
+        "source": "cvv_retry_count",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__velocity_score",
+        "source": "velocity_score",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__time_of_day_hour",
+        "source": "time_of_day_hour",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__day_of_week",
+        "source": "day_of_week",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__merchant_risk_score",
+        "source": "merchant_risk_score",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__prior_disputes",
+        "source": "prior_disputes",
+        "kind": "exact_value",
+        "formula": "exact numeric identity"
+      },
+      {
+        "name": "value__merchant_category",
+        "source": "merchant_category",
+        "kind": "exact_value",
+        "formula": "string category identity"
+      },
+      {
+        "name": "value__card_type",
+        "source": "card_type",
+        "kind": "exact_value",
+        "formula": "string category identity"
+      },
+      {
+        "name": "value__auth_method",
+        "source": "auth_method",
+        "kind": "exact_value",
+        "formula": "string category identity"
+      },
+      {
+        "name": "value__channel",
+        "source": "channel",
+        "kind": "exact_value",
+        "formula": "string category identity"
+      },
+      {
+        "name": "value__device_type",
+        "source": "device_type",
+        "kind": "exact_value",
+        "formula": "string category identity"
+      },
+      {
+        "name": "value__is_foreign_transaction",
+        "source": "is_foreign_transaction",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "value__is_new_merchant",
+        "source": "is_new_merchant",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "value__used_vpn",
+        "source": "used_vpn",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "value__ip_country_mismatch",
+        "source": "ip_country_mismatch",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "value__billing_shipping_mismatch",
+        "source": "billing_shipping_mismatch",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "value__is_ai_generated_scam_attempt",
+        "source": "is_ai_generated_scam_attempt",
+        "kind": "exact_value",
+        "formula": "0/1 boolean identity"
+      },
+      {
+        "name": "digit__amount_usd__integer",
+        "source": "amount_usd",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__amount_usd__tenths",
+        "source": "amount_usd",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__amount_usd__cents",
+        "source": "amount_usd",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__amount_usd__coarse",
+        "source": "amount_usd",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__amount_usd__leading1",
+        "source": "amount_usd",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__amount_usd__leading2",
+        "source": "amount_usd",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__hours_since_last_txn__integer",
+        "source": "hours_since_last_txn",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__hours_since_last_txn__tenths",
+        "source": "hours_since_last_txn",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__hours_since_last_txn__cents",
+        "source": "hours_since_last_txn",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__hours_since_last_txn__coarse",
+        "source": "hours_since_last_txn",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__hours_since_last_txn__leading1",
+        "source": "hours_since_last_txn",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__hours_since_last_txn__leading2",
+        "source": "hours_since_last_txn",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__distance_from_home_km__integer",
+        "source": "distance_from_home_km",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__distance_from_home_km__tenths",
+        "source": "distance_from_home_km",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__distance_from_home_km__cents",
+        "source": "distance_from_home_km",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__distance_from_home_km__coarse",
+        "source": "distance_from_home_km",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__distance_from_home_km__leading1",
+        "source": "distance_from_home_km",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__distance_from_home_km__leading2",
+        "source": "distance_from_home_km",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__account_balance_usd__integer",
+        "source": "account_balance_usd",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__account_balance_usd__tenths",
+        "source": "account_balance_usd",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__account_balance_usd__cents",
+        "source": "account_balance_usd",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__account_balance_usd__coarse",
+        "source": "account_balance_usd",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__account_balance_usd__leading1",
+        "source": "account_balance_usd",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__account_balance_usd__leading2",
+        "source": "account_balance_usd",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__velocity_score__integer",
+        "source": "velocity_score",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__velocity_score__tenths",
+        "source": "velocity_score",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__velocity_score__cents",
+        "source": "velocity_score",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__velocity_score__coarse",
+        "source": "velocity_score",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__velocity_score__leading1",
+        "source": "velocity_score",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__velocity_score__leading2",
+        "source": "velocity_score",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__merchant_risk_score__integer",
+        "source": "merchant_risk_score",
+        "kind": "integer",
+        "formula": "floor(float64(x)+1e-9)"
+      },
+      {
+        "name": "digit__merchant_risk_score__tenths",
+        "source": "merchant_risk_score",
+        "kind": "tenths",
+        "formula": "floor(10*float64(x)+1e-6)"
+      },
+      {
+        "name": "digit__merchant_risk_score__cents",
+        "source": "merchant_risk_score",
+        "kind": "cents",
+        "formula": "rint(100*float64(x))%100"
+      },
+      {
+        "name": "digit__merchant_risk_score__coarse",
+        "source": "merchant_risk_score",
+        "kind": "coarse",
+        "formula": "floor(float64(x)/10)"
+      },
+      {
+        "name": "digit__merchant_risk_score__leading1",
+        "source": "merchant_risk_score",
+        "kind": "leading1",
+        "formula": "(sign,length,first1) of epsilon-adjusted integer"
+      },
+      {
+        "name": "digit__merchant_risk_score__leading2",
+        "source": "merchant_risk_score",
+        "kind": "leading2",
+        "formula": "(sign,length,first2) of epsilon-adjusted integer"
+      }
+    ],
+    "CF_folds": 5,
+    "CF_seed": 731,
+    "smoothing": 50,
+    "training_margins": "in-sample G5 on cross-fitted training TE",
+    "source_protocol": "96e3e3920ab01d5eb94bf9a0e3ae5248854c91899430f846a132beb7837afc70"
+  },
+  "B3": {
+    "GLM": {
+      "C": 0.3,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 1e-06,
+      "fit_intercept": true,
+      "class_weight": null,
+      "random_state": 42
+    },
+    "training_margins": "in-sample B2 on cross-fitted A1 TE",
+    "raw_numeric": "StandardScaler only",
+    "source_protocol": "d18c2ef305177119c7a6431831f8c17bb60e518d4a52e6e024a0603c5c4abf61"
+  },
+  "A1_encoding": {
+    "folds": 5,
+    "seed": 731,
+    "smoothing": 20,
+    "reference_order": "Exact unsorted I / original T order",
+    "complement_prior": true,
+    "train_local_native_schema": true
+  },
+  "booster_parameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "n_estimators": 6000,
+    "learning_rate": 0.05,
+    "num_leaves": 4,
+    "max_depth": 2,
+    "min_child_samples": 50,
+    "colsample_bytree": 1.0,
+    "subsample": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 127,
+    "n_jobs": 2,
+    "device_type": "cpu",
+    "deterministic": true,
+    "force_col_wise": true,
+    "histogram_pool_size": 128,
+    "verbosity": -1,
+    "importance_type": "gain",
+    "random_state": 42
+  },
+  "patience": 200,
+  "learner_seed": 42,
+  "inner_selection": "original best J AUC iteration; cap6000 patience200; fresh GLM on I",
+  "outer_refit": "fresh all components on T; exact model-specific inner best iteration; no V labels in training",
+  "metrics": {
+    "primary": "arithmetic mean three R21 outer ROC-AUC",
+    "secondary": "mean-fold AP",
+    "pooled": "diagnostic only",
+    "fold_SD": "sample ddof1"
+  },
+  "resources": {
+    "threads": 2,
+    "sequential": true,
+    "minimum_available_ram": null,
+    "RSS_limit": null,
+    "wall_limit": null,
+    "paging_allowed": true
+  },
+  "checkpoint_policy": "Atomic stage completion manifests; validate protocol/data/split/source/dependency/output hashes; skip complete; incomplete stages recompute only themselves; RNG seeds fixed42/731; no adaptive recovery",
+  "failure_conditions": [
+    "source/data/split mismatch",
+    "GLM nonconvergence",
+    "inner cap-limited or unknown stop",
+    "init-score/inference parity failure",
+    "actual allocation/disk/system failure"
+  ],
+  "forbidden": [
+    "post-confirmation tuning",
+    "alternate seeds/splits/weights",
+    "full-data heldout predictions",
+    "new models",
+    "Kaggle submission",
+    "E27 execution"
+  ],
+  "inputs": {
+    "results\\evaluations\\experiment25_final_ensemble\\experiment26_handoff.md": "5eea2cce1174686b9748cd95a0f05ec2b7fbbbe87f316a9328fa66eecb8bf8dc",
+    "results\\evaluations\\experiment25_final_ensemble\\locked_finalist_recipe.json": "173bb8b954ec56a2f7123db08ec8f20e16cdd211b69faba3070b0d3cbb408a50",
+    "results\\evaluations\\experiment25_final_ensemble\\finalist_decision.json": "e1f8278539a65c062cd927209bff6c222d16a53c8a99051f010130ef73f4b63c",
+    "results\\evaluations\\experiment25_final_ensemble\\final_validation.json": "23d9cdc143dcdb6e4a61f7408c18193ed1b92310ff8e0b654ecc681134ce0ffb",
+    "results\\evaluations\\experiment25_final_ensemble\\full_data_readiness.json": "c8144e0e98a2e8965fc5377990a215bee286e33798a9da19656989079dcbacf0",
+    "results\\evaluations\\experiment25_final_ensemble\\final_report_vi.md": "b09543bb6a8aa7c8a2f0b2b983300dabcb144b3f807c6fffc90687f4adb2356e",
+    "scripts\\run_cv.py": "1d9a2d3eab9f0b4b3b2a5270aa536d60dea8b57c7743bf7c4493f2e4613ee3a7",
+    "configs\\cv.json": "bc0286f64556f096f3f000f5ee8c24d21a622a4b5808b6908940c212475adfa5",
+    "configs\\experiment10_digit_te_protocol.json": "2cd7b3c07bede9f3cd8fb224bd829e32ee001e6ac9d3251b85a36d5748a1eb52",
+    "results\\evaluations\\experiment20_plain_joint_glm\\frozen_protocol.json": "96e3e3920ab01d5eb94bf9a0e3ae5248854c91899430f846a132beb7837afc70",
+    "results\\evaluations\\experiment18_glm_initialized_lightgbm\\frozen_protocol.json": "d18c2ef305177119c7a6431831f8c17bb60e518d4a52e6e024a0603c5c4abf61",
+    "notebooks\\18_glm_initialized_lightgbm.ipynb": "d6662271b5f150297b29d9024e8ef64c98ce0cfb85ed50bd73bae6e5f8dbf06d",
+    "notebooks\\20_plain_joint_glm.ipynb": "98c24015c43925d9b2090a78cd19da4fb13689d5220c7631e861b78d14c6d1c0",
+    "notebooks\\21_self_generated_ensemble.ipynb": "b83b8c204c6aa145b3fa11556e156f61dd12245b89ecf22352a03c052cc33be0",
+    "notebooks\\25_final_ensemble_selection.ipynb": "f55798ffbc48b69055f609143876ce256e5df24af69c21ce292a0516423dacd9",
+    "data/raw/train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5"
+  },
+  "sources": {
+    "src/locked_confirmation.py": "ba969fbbde581260a53738adf931953bc7a44cbe5bb25eb9f2d99f7e7f15d9dd",
+    "src/locked_confirmation_reporting.py": "5c7fdb08f5fb7cb8344ea2d0b3c992ef43d4c61574d3f3765706be79c563837d",
+    "scripts/run_experiment26_confirmation.py": "07ade67ae30dbb496be9fc64cfe5128470026b4a51b7e0bd837155a8a3dcd4cc",
+    "tests/test_locked_confirmation.py": "8c8e90d6489becd15750bea987e96779204ff2cd8d6ddc9fcc81d750b59e4add",
+    "scripts/run_cv.py": "1d9a2d3eab9f0b4b3b2a5270aa536d60dea8b57c7743bf7c4493f2e4613ee3a7",
+    "configs/cv.json": "bc0286f64556f096f3f000f5ee8c24d21a622a4b5808b6908940c212475adfa5",
+    "scripts/run_plain_joint_glm.py": "f392f7a7fd21a47539c0b4afc992805bfb80f071b90e2c9c78010cf2fd163ed9",
+    "scripts/run_glm_initialized_lightgbm.py": "ee22d65abe7124b4e10e0a07e43bb9d2e040d544bda32959c71723a191ea3caf",
+    "src/plain_joint_glm.py": "140b1f0b3e64444387e25599cff04328a5199ebb55c0c97d96287cf859e6ec9f",
+    "src/glm_initialized_lightgbm.py": "a2d0f391b8e889b774f2658ae3b6a291da3821c82e6f92c65e1377abb5c18e51",
+    "src/per_value_hierarchical_te.py": "49728b2b5c39205b0984260509a66e3093e6f5efa537ae1cb9922c6866c83537",
+    "src/digit_key_target_encoder.py": "2f592cc287ad1baaedfe02e6ab9371056cd8f9151f160e261a3c59bd12566615",
+    "src/common.py": "3f7c11845b860407ccd2598d1da3c825e65160de96363d88d475c680af9cba15",
+    "src/shallow_training.py": "69e67490615604ca97cb747c89a4337c8bd01be42691686a2381be04b9f0a93d",
+    "src/catboost_digit_te.py": "559e7ce2204350d392dc64f7de6144a911119e70f3eb58507575a5b4729a0dce",
+    "src/public_methods_math.py": "5fbc166b19745ec13ffd4ea6725b0bd372b9afcdf400e63e45062920aace0c76"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.7.0"
+  },
+  "freeze_unix": 1795004915.7902865,
+  "run_id": "f11d9bf1cd6d4619b63724b90d0ae120"
+}

@@ -1,0 +1,8 @@
+system,representation,split_seed,mean_cv_auc,scope,screening_inner_J_auc,status
+LightGBM S2,24 original/native categories,42,0.9468317301837933,3-fold outer CV saved,,
+LightGBM A1,24+18 Digit-Key TE,42,0.9488625250026127,3-fold outer CV saved,,
+CatBoost+TE,42 logical,42,0.9483550500794263,"Standalone saved, not A1 blend",,
+TabM-mini+PLE,"42 logical +PLE, learner average42/2909",42,0.9478304185870133,"Standalone saved, not A1 blend",,
+Experiment14 R1,48 features,42,,Screening only; not comparable full CV,0.9494240743961304,screening_not_promising
+Experiment14 R2,46 features,42,,Screening only; not comparable full CV,0.949379710836684,screening_not_promising
+Experiment14 R3,52 features,42,,Screening only; not comparable full CV,0.949308646663233,screening_not_promising

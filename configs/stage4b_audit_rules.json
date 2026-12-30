@@ -1,0 +1,21 @@
+{
+  "locked_at_utc": "2026-11-14T11:29:29.234307+00:00",
+  "selection_uses_labels": false,
+  "minimum_repeated_row_ratio": 0.1,
+  "maximum_columns": 3,
+  "excluded": [
+    "id",
+    "is_fraud",
+    "binary/bool",
+    "native categorical"
+  ],
+  "ranking": [
+    "repeated_row_ratio descending",
+    "n_unique descending",
+    "feature name ascending"
+  ],
+  "rounding_for_encoding": false,
+  "train_test_overlap_for_selection": false,
+  "missing_or_infinite_disqualifies": true,
+  "exact_raw_numeric_collision_disqualifies": true
+}

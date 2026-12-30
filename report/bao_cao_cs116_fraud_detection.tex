@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+% Biên dịch bằng Tectonic hoặc XeLaTeX → BibTeX → XeLaTeX hai lượt.
+\usepackage[a4paper,left=2cm,right=2cm,top=1.85cm,bottom=1.9cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{NewCM10-Regular.otf}[
+  Path=fonts/,
+  BoldFont=NewCM10-Bold.otf,
+  ItalicFont=NewCM10-Italic.otf,
+  BoldItalicFont=NewCM10-BoldItalic.otf,
+  IgnoreFontspecFile]
+\usepackage{amsmath,booktabs,array,caption,graphicx,placeins,indentfirst,titlesec,xcolor,xurl}
+\definecolor{linkblue}{RGB}{23,65,117}
+\usepackage[colorlinks,allcolors=black,urlcolor=linkblue,unicode]{hyperref}
+\hypersetup{pdftitle={Báo cáo CS116 - Dự đoán gian lận giao dịch thẻ tín dụng},pdfsubject={Kaggle Playground Series S6E11}}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\linespread{0.985}
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{1.8ex plus .4ex minus .2ex}{0.7ex}
+\titlespacing{\subsection}{0pt}{1.2ex plus .3ex minus .2ex}{0.5ex}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\newcommand{\thead}[1]{\textbf{#1}}
+\newcommand{\theadleft}[1]{\multicolumn{1}{@{}c}{\textbf{#1}}}
+\renewenvironment{abstract}
+  {\begin{center}\begin{minipage}{11cm}
+   \setlength{\parindent}{0.5cm}
+   {\centering\bfseries\abstractname\par}
+   \smallskip}
+  {\end{minipage}\end{center}}
+
+\begin{document}
+\begin{center}
+  {\fontsize{16pt}{21pt}\selectfont\bfseries
+   BÁO CÁO ĐỒ ÁN MÔN HỌC\par
+   LẬP TRÌNH PYTHON CHO MÁY HỌC\par
+   Dự đoán gian lận giao dịch thẻ tín dụng\par
+   Nhóm 13\par}
+  \vspace{17pt}
+  {\fontsize{11pt}{14.5pt}\selectfont
+   Đinh Hoàng Phong\textsuperscript{1,3}\par
+   GVHD: ThS. Nguyễn Đức Vũ\textsuperscript{2,3}\par}
+  \vspace{9pt}
+  {\fontsize{9pt}{12pt}\selectfont
+   \textsuperscript{1}Khoa Khoa học và Kỹ thuật Thông tin, Trường Đại học Công nghệ Thông tin\par
+   \textsuperscript{2}Khoa Khoa học Máy tính, Trường Đại học Công nghệ Thông tin\par
+   \textsuperscript{3}Đại học Quốc gia Thành phố Hồ Chí Minh\par
+   \href{mailto:24521330@gm.uit.edu.vn}{24521330@gm.uit.edu.vn}\par
+   \href{mailto:vund@uit.edu.vn}{vund@uit.edu.vn}\par}
+\end{center}
+
+\begin{abstract}
+\indent
+Cuộc thi Predicting Credit Card Fraud yêu cầu xếp hạng giao dịch thẻ tín dụng theo nguy cơ gian lận và dùng ROC-AUC để đánh giá. Trên tập huấn luyện gồm 699.960 giao dịch với tỷ lệ gian lận 1,67\%, nhóm so sánh Logistic Regression, Decision Tree, Random Forest và các mô hình boosting. Mô hình tự huấn luyện có kết quả cao nhất trong kiểm định nội bộ là tổ hợp hai nhánh Logistic Regression và LightGBM, đạt ROC-AUC trung bình 0,950275. Sau khi áp dụng quy tắc công khai để xếp các giao dịch thuộc vùng rủi ro thấp xuống cuối, mô hình đạt \textbf{0,95104 Public} và \textbf{0,94771 Private}. Phương pháp tái lập tốt nhất trên bảng công khai đạt \textbf{0,95794 Public} và \textbf{0,94597 Private}. Tổ hợp dựa trên phương pháp tái lập đạt 0,95794 Public và 0,94598 Private. Các cách kết hợp đã thử chưa nâng được điểm Public, trong khi dự đoán tự huấn luyện có điểm Private cao nhất trong ba phương án này.
+\par\smallskip
+\noindent Link cuộc thi: \url{https://www.kaggle.com/competitions/playground-series-s6e11}
+\end{abstract}
+
+\section{Giới thiệu}
+
+Kaggle đặt bài toán phát hiện gian lận dưới dạng phân loại nhị phân. Với mỗi giao dịch, mô hình nhận các thông tin như số tiền, cách xác thực và hoạt động gần đây của tài khoản, rồi trả về một điểm rủi ro~\cite{kaggledata}. Khi chỉ 1,67\% giao dịch trong tập huấn luyện là gian lận, một mô hình luôn dự đoán giao dịch hợp lệ vẫn đạt độ chính xác khoảng 98,33\% dù bỏ sót toàn bộ gian lận. Vì vậy, ban tổ chức dùng ROC-AUC để đánh giá khả năng đưa giao dịch gian lận lên trước giao dịch hợp lệ khi sắp theo điểm dự đoán~\cite{kaggleeval,fawcett}.
+
+Nhóm bắt đầu bằng Logistic Regression, Decision Tree và Random Forest để xác định mức điểm có thể đạt được từ các đặc trưng ban đầu. Sau đó, nhóm kiểm tra hai hướng cải thiện. Hướng thứ nhất là dùng boosting để học quan hệ phi tuyến giữa các đặc trưng. Hướng thứ hai là xây dựng thêm đầu vào từ những nhóm giá trị có tần suất gian lận khác nhau. Kết quả được kiểm tra qua nhiều cách chia dữ liệu trước khi chọn tổ hợp cuối. Nhóm cũng chạy lại ba phương pháp do cộng đồng công bố và kiểm tra xem các dự đoán tự huấn luyện có bổ sung được tín hiệu cho chúng hay không.
+
+\section{Dữ liệu và cách đánh giá}
+
+\subsection{Dữ liệu và phân tích khám phá}
+
+Mỗi hàng trong bộ dữ liệu biểu diễn một giao dịch. Các biến số gồm giá trị giao dịch, thời gian từ giao dịch trước, số dư, khoảng cách đến nhà và các điểm rủi ro. Các biến phân loại mô tả loại thẻ, kênh giao dịch, thiết bị, cách xác thực và nhóm đơn vị bán hàng. Các biến nhị phân biểu diễn những dấu hiệu như sử dụng VPN hay địa chỉ IP thuộc quốc gia khác. Nhóm dùng mã định danh để đối chiếu thứ tự giao dịch khi nộp dự đoán. Khi rà soát dữ liệu, nhóm không ghi nhận giá trị thiếu trong hai tập.
+
+\begin{table}[htbp]
+\centering
+\caption{Thành phần bộ dữ liệu của cuộc thi}
+\label{tab:data}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\theadleft{Thành phần} & \thead{Giá trị}\\
+\midrule
+Giao dịch có nhãn & 699.960\\
+Giao dịch kiểm tra & 299.984\\
+Giao dịch gian lận trong tập có nhãn & 11.689\\
+Tỷ lệ gian lận trong tập có nhãn & 1,67\%\\
+Đặc trưng số, phân loại và nhị phân & 13, 5 và 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hình~\ref{fig:risk-eda} so sánh phân phối tích lũy của hai điểm rủi ro trên tập huấn luyện. Tại mỗi ngưỡng, đồ thị cho biết tỷ lệ giao dịch trong từng lớp có điểm nhỏ hơn hoặc bằng ngưỡng đó. Trung vị điểm rủi ro của đơn vị bán hàng là 34,0 ở lớp hợp lệ và 45,9 ở lớp gian lận. Với điểm tần suất giao dịch, hai giá trị tương ứng là 18,5 và 26,6. Hai lớp vẫn có nhiều giao dịch nằm trong cùng khoảng điểm, nên một ngưỡng trên từng biến chỉ phân biệt được một phần giao dịch. Quan sát này là cơ sở để thử các mô hình kết hợp nhiều đặc trưng và học tương tác giữa chúng.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/eda_risk_ecdf.pdf}
+\caption{Phân phối tích lũy của hai điểm rủi ro theo nhãn trên tập huấn luyện. Dấu chấm đánh dấu trung vị của từng lớp.}
+\label{fig:risk-eda}
+\end{figure}
+
+\subsection{Tiền xử lý dữ liệu}
+
+Hai tập có cùng 24 đặc trưng đầu vào. Kết quả kiểm tra cho thấy không có giá trị thiếu, ID lặp hoặc hàng trùng theo toàn bộ 24 đặc trưng trong từng tập. Nhóm dùng ID để ghép và kiểm tra thứ tự giao dịch khi xuất dự đoán. Các mô hình nhận đặc trưng giao dịch và không cần bước điền khuyết trên dữ liệu này.
+
+Logistic Regression chuẩn hóa biến số và mã hóa one-hot cho biến phân loại. Decision Tree, Random Forest và XGBoost cũng dùng one-hot trong phép so sánh cơ bản, đồng thời giữ nguyên thang đo của các biến số. LightGBM sử dụng trực tiếp kiểu danh mục với từ điển được xác định từ phần huấn luyện. Cờ nhị phân được giữ ở dạng 0/1. Với các biến thể mã hóa theo nhãn, nhóm tính tỷ lệ gian lận từ các phần con khác với phần cần mã hóa, rồi dùng thống kê của phần huấn luyện để biến đổi phần kiểm định.
+
+\FloatBarrier
+
+\subsection{Thước đo và quy trình kiểm định}
+
+Gọi $s(X^+)$ và $s(X^-)$ lần lượt là điểm của một giao dịch gian lận và một giao dịch hợp lệ được lấy ngẫu nhiên. Khi đó,
+\[
+\operatorname{AUC}
+=\Pr\!\left(s(X^+)>s(X^-)\right)
++\tfrac{1}{2}\Pr\!\left(s(X^+)=s(X^-)\right).
+\]
+Ví dụ, AUC 0,95 nghĩa là mô hình xếp đúng khoảng 95\% các cặp khác lớp nếu tính mỗi cặp đồng điểm là nửa lần đúng. Mọi phép biến đổi tăng nghiêm ngặt, chẳng hạn chuyển logit thành xác suất bằng hàm sigmoid, đều giữ nguyên thứ tự và do đó giữ nguyên AUC~\cite{fawcett}. Nhóm cũng báo cáo Average Precision (AP) để theo dõi chất lượng nhận diện lớp gian lận khi thay đổi ngưỡng dự đoán.
+
+Nhóm dùng kiểm định chéo phân tầng ba phần để giữ tỷ lệ gian lận gần như nhau giữa các phần. Trong mỗi lượt, mô hình được đánh giá trên phần đã giữ riêng. Các bước chuẩn hóa, mã hóa có học từ dữ liệu và chọn số vòng boosting đều thực hiện trong phần huấn luyện của lượt đó. Với boosting, nhóm chọn số vòng bằng một tập kiểm định bên trong, rồi huấn luyện lại trên toàn bộ phần huấn luyện của lượt ngoài trước khi chấm. Dự đoán ngoài mẫu, hay \emph{out-of-fold} (OOF), là điểm của một giao dịch do mô hình chưa được huấn luyện trên giao dịch đó tạo ra. Các bảng kiểm định báo cáo trung bình điểm của ba lượt.
+
+Hai cách chia với hạt giống ngẫu nhiên 42 và 2026 được dùng để phát triển mô hình. Sau khi chọn công thức cuối và giữ cố định trọng số, nhóm dùng cách chia với hạt giống 3407 để kiểm tra lại. Cả ba cách chia đều dùng chung tập dữ liệu có nhãn. Trên Kaggle, điểm Public được tính trên phần tập kiểm tra dùng để cập nhật bảng xếp hạng trong cuộc thi. Điểm Private được tính trên phần còn lại để xếp hạng khi cuộc thi kết thúc~\cite{kaggledocs}.
+
+\section{Thực nghiệm học máy}
+
+\subsection{Logistic Regression và các mô hình cây}
+
+Nhóm lấy mô hình trả cùng một điểm cho mọi giao dịch làm mốc tối thiểu. Logistic Regression là mốc học có giám sát đầu tiên. Mô hình học trọng số cho từng đặc trưng, cộng các đóng góp trên thang logit rồi chuyển kết quả thành xác suất. Nhóm chuẩn hóa các biến số, chuyển mỗi danh mục thành một biến chỉ báo và dùng phạt L2 để hạn chế hệ số quá lớn~\cite{esl}. Cấu hình này giúp kiểm tra mức độ phân biệt giữa hai lớp khi xem tác động của từng biến là cộng được với nhau trên thang logit.
+
+Decision Tree có thể học các điều kiện nối tiếp. Ví dụ, sau khi chia giao dịch theo điểm rủi ro, cây có thể tiếp tục chia nhóm điểm cao theo cách xác thực. Nhóm giới hạn độ sâu ở 8 và yêu cầu mỗi lá có ít nhất 100 giao dịch để tránh tạo quá nhiều nhóm nhỏ. Random Forest giảm sự phụ thuộc vào một cây bằng cách huấn luyện nhiều cây trên các mẫu lấy có hoàn lại và xét một tập con đặc trưng khi chia nút~\cite{rf}. Cấu hình thử nghiệm lấy trung bình dự đoán của 250 cây, với độ sâu tối đa 14 và ít nhất 20 giao dịch ở mỗi lá.
+
+Boosting xây dựng các cây theo thứ tự. Tại mỗi vòng, cây mới học một bước cập nhật điểm dự đoán từ gradient của hàm mất mát, nhờ đó các vòng sau có thể điều chỉnh những sai lệch còn lại~\cite{friedman}. Nhóm khảo sát XGBoost và LightGBM~\cite{xgb,lgbm}. Trong cấu hình LightGBM được chọn, mỗi cây có tối đa bốn lá và độ sâu tối đa là 2. Một giao dịch đi qua nhiều nhất hai phép chia từ nút gốc đến lá của một cây. Nhờ cộng điểm từ nhiều cây như vậy, mô hình có thể biểu diễn các quan hệ phi tuyến trong khi giới hạn số điều kiện nối tiếp ở từng cây.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm định với 24 đặc trưng gốc trên cách chia 42}
+\label{tab:baseline}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\thead{Mô hình} & \thead{ROC-AUC} & \thead{AP}\\
+\midrule
+Class-Prior Baseline & 0,500000 & 0,016700\\
+Logistic Regression & 0,941691 & 0,489114\\
+Decision Tree & 0,899843 & 0,350315\\
+Random Forest & 0,932809 & 0,457066\\
+XGBoost & 0,945798 & 0,504772\\
+Depth-Limited LightGBM & \textbf{0,946832} & \textbf{0,512157}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong Bảng~\ref{tab:baseline}, Logistic Regression đạt ROC-AUC cao hơn Decision Tree và Random Forest. Chênh lệch AUC giữa dữ liệu huấn luyện và kiểm định của Random Forest là khoảng 0,02164, so với 0,00054 của Logistic Regression. Điều đó gợi ý Random Forest ở cấu hình đã thử phù hợp với dữ liệu huấn luyện hơn mức nó khái quát sang phần giữ riêng. Cả XGBoost và LightGBM đều vượt Logistic Regression về AUC lẫn AP. LightGBM đạt 0,946832 AUC, cao hơn Logistic Regression khoảng 0,00514, nên nhóm dùng cấu hình này cho các thử nghiệm xây dựng đặc trưng tiếp theo.
+
+\subsection{Mã hóa theo tỷ lệ gian lận của nhóm giá trị}
+
+Các biến số có thể chứa thông tin cả ở độ lớn lẫn ở cách giá trị được ghi nhận. Để kiểm tra khả năng thứ hai, nhóm tạo ba khóa cho mỗi biến, gồm phần nguyên, giá trị cắt đến hàng phần mười và cặp chữ số thập phân. Ví dụ, với giá trị 52,37, ba khóa tương ứng là 52, 52,3 và 37. Sáu biến nguồn là số tiền, thời gian từ giao dịch trước, khoảng cách đến nhà, số dư, điểm tần suất giao dịch và điểm rủi ro của đơn vị bán hàng. Tổng cộng có 18 đầu vào mới bên cạnh 24 đặc trưng ban đầu.
+
+Với mỗi khóa, nhóm dùng tỷ lệ gian lận đã làm trơn làm đầu vào cho mô hình, theo ý tưởng mã hóa theo nhãn~\cite{te}. Gọi $n_k$ là số giao dịch có khóa $k$, $r_k$ là số giao dịch gian lận trong nhóm đó, $\pi$ là tỷ lệ gian lận chung của phần dữ liệu dùng để ước lượng và $m$ là hệ số làm trơn. Giá trị mã hóa có dạng
+\[
+\operatorname{TE}(k)=\frac{r_k+m\pi}{n_k+m}.
+\]
+Nhóm đặt $m=20$ cho bộ 18 đặc trưng. Một khóa hiếm sẽ nhận giá trị gần tỷ lệ chung, vì chỉ một vài giao dịch chưa đủ để ước lượng đáng tin cậy. Khóa chưa từng gặp nhận trực tiếp giá trị $\pi$. Trong mỗi lượt kiểm định, nhóm dùng năm phần con để mã hóa các giao dịch huấn luyện sao cho nhãn của một giao dịch không tham gia tính giá trị được gán lại cho chính giao dịch đó. Bảng mã hóa tính từ toàn bộ phần huấn luyện của lượt này được dùng để biến đổi phần giữ riêng.
+
+Trên cách chia 42, LightGBM với bộ đặc trưng mới đạt 0,948863 AUC, tăng khoảng 0,00203 so với cùng phương pháp dùng đặc trưng gốc. XGBoost cũng tăng điểm khi dùng bộ mã hóa này (từ 0,945798 lên 0,948028). Nhóm thử thêm cách ghép khóa và cách làm trơn theo nhiều mức chi tiết. Trong phép sàng lọc nội bộ, hai cấu hình mã hóa phân cấp đều cho AUC thấp hơn cấu hình đối chiếu, nên nhóm giữ biểu diễn đơn giản hơn cho nhánh LightGBM.
+
+Nhóm đối chiếu thêm với CatBoost, một phương pháp boosting có cách xử lý riêng cho biến phân loại~\cite{catboost}, và TabM, một mạng cho dữ liệu dạng bảng tạo nhiều dự đoán từ các nhánh dùng chung phần lớn tham số~\cite{tabm}. CatBoost với mã hóa theo nhãn đạt 0,948355 AUC và TabM với đặc trưng đã mã hóa đạt 0,947830 trên cách chia 42. Cả hai thấp hơn LightGBM với bộ đặc trưng theo chữ số. Kết quả này củng cố lựa chọn LightGBM cho các bước tiếp theo.
+
+\subsection{Kết hợp Logistic Regression và LightGBM}
+
+Logistic Regression trên các đặc trưng đã mã hóa có thể học điểm nền cho từng giao dịch. LightGBM dùng điểm nền đó làm điểm khởi tạo và học tiếp một số điều chỉnh, chẳng hạn khi hai đặc trưng xuất hiện cùng nhau tạo ra mức rủi ro khác với tổng tác động riêng của chúng. Nếu $z(\mathbf{x})$ là logit do Logistic Regression tạo ra và $F(\mathbf{x})$ là tổng điểm điều chỉnh từ các cây, dự đoán của một nhánh là
+\[
+p(\mathbf{x})=\sigma\!\big(z(\mathbf{x})+F(\mathbf{x})\big),
+\qquad \sigma(t)=\frac{1}{1+e^{-t}}.
+\]
+
+Nhóm xây dựng hai nhánh. Nhánh cơ bản dùng 42 đặc trưng cho Logistic Regression và cho phần cây. Nhánh mở rộng dùng 60 khóa mã hóa theo nhãn với hệ số làm trơn 50, các biến chỉ báo cho tổ hợp danh mục và một số phép biến đổi $\log(1+x)$ để học điểm nền. Phần cây của nhánh này vẫn dùng bộ 42 đặc trưng. Nhờ vậy, hai nhánh có cùng cách học phần điều chỉnh phi tuyến nhưng có thể khai thác các nhóm đặc trưng khác nhau để tạo điểm ban đầu.
+
+\begin{table}[htbp]
+\centering
+\caption{ROC-AUC trung bình qua ba lượt kiểm định trên hai cách chia phát triển}
+\label{tab:models}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\theadleft{Phương pháp} & \thead{Cách chia 42} & \thead{Cách chia 2026}\\
+\midrule
+XGBoost + Digit-Key Target Encoding & 0,948028 & 0,947917\\
+LightGBM + Digit-Key Target Encoding & 0,948863 & 0,948650\\
+Logistic Regression + LightGBM (Base Branch) & 0,949372 & 0,949265\\
+Logistic Regression (Extended Features) & 0,949794 & 0,949914\\
+Logistic Regression + LightGBM (Extended Branch) & 0,949969 & 0,949982\\
+\textbf{Two-Branch Logit Ensemble} & \textbf{0,950174} & \textbf{0,950159}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:models} cho thấy thêm LightGBM vào Logistic Regression với đặc trưng mở rộng giúp tăng AUC ở cả hai cách chia. Nhóm tiếp tục thử tổ hợp hai nhánh trên dự đoán OOF và chọn 75\% nhánh mở rộng, 25\% nhánh cơ bản trên thang logit. Cụ thể, nhóm lấy trung bình có trọng số của $\log(p/(1-p))$ từ hai nhánh rồi đổi về xác suất bằng sigmoid. Chính bước lấy trung bình có thể thay đổi thứ tự khi hai nhánh đánh giá một cặp giao dịch khác nhau. Tổ hợp tăng khoảng 0,00020 và 0,00018 AUC so với nhánh mở rộng trên hai cách chia. Nhóm giữ nguyên trọng số khi dùng cách chia xác nhận.
+
+\FloatBarrier
+\section{Kết quả tự huấn luyện}
+
+Nhóm huấn luyện và đánh giá tổ hợp trên ba fold phân tầng của tập có nhãn, dùng hạt giống 3407 cho lượt xác nhận. ROC-AUC trên từng fold giữ riêng lần lượt là 0,951924, 0,951285 và 0,947617. Trung bình ba fold là \textbf{0,950275}, với AP trung bình 0,529890. Đây là kết quả kiểm định nội bộ từ các mô hình do nhóm tự huấn luyện. AUC tính trên toàn bộ dự đoán OOF gộp là 0,950235. Điểm trung bình của nhánh mở rộng riêng lẻ là 0,950107. Kết quả này cho thấy tổ hợp vẫn có lợi trên một cách chia khác, với mức tăng nhỏ so với bước bổ sung đặc trưng mã hóa theo nhãn.
+
+Sau kiểm định, nhóm huấn luyện hai nhánh trên toàn bộ dữ liệu có nhãn và kết hợp dự đoán trên tập kiểm tra theo công thức đã chọn. Nhóm cũng áp dụng một quy tắc từ nghiên cứu công khai của monya1~\cite{monya}. Quy tắc dùng các ngưỡng trên điểm rủi ro, điểm tần suất giao dịch và một số cờ bổ trợ để xác định vùng có rủi ro thấp trong dữ liệu quan sát. Nhóm đưa các giao dịch thuộc vùng này xuống cuối, đồng thời giữ thứ tự dự đoán bên trong từng nhóm. Mô hình và điểm dự đoán ban đầu của các giao dịch trong cả hai phương án đều do nhóm tự huấn luyện.
+
+\begin{table}[htbp]
+\centering
+\caption{ROC-AUC trên Kaggle của các phương án tự huấn luyện}
+\label{tab:self}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.54\linewidth}cc@{}}
+\toprule
+\theadleft{Phương án} & \thead{Public} & \thead{Private}\\
+\midrule
+Depth-Limited LightGBM (Original Features) & 0,94681 & 0,94387\\
+LightGBM + Digit-Key Target Encoding & 0,94979 & 0,94650\\
+Logistic Regression + LightGBM (Base Branch) & 0,95047 & 0,94682\\
+Logit Blend (Base Branch + LightGBM with Target Encoding) & 0,95037 & 0,94689\\
+Logistic Regression + LightGBM (Extended Branch) & 0,95075 & 0,94759\\
+Logit Blend (Base Branch + Extended Logistic Regression) & 0,95088 & 0,94740\\
+Two-Branch Logit Ensemble & 0,95098 & 0,94770\\
+\textbf{Two-Branch Logit Ensemble + Low-Risk Rules} & \textbf{0,95104} & \textbf{0,94771}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:self} ghi điểm Public và Private từ trang kết quả nộp bài trên Kaggle. Nhánh mở rộng và tổ hợp logit của hai nhánh đều được nộp hai lần với dự đoán và điểm số trùng khớp, nên mỗi phương án được ghi một dòng.
+
+Bổ sung mã hóa theo nhãn cho LightGBM làm AUC tăng 0,00298 trên Public và 0,00263 trên Private. Quy tắc vùng rủi ro thấp làm AUC của tổ hợp cuối tăng 0,00006 trên Public và 0,00001 trên Private. Quy tắc dựa trên các vùng đã được khảo sát trong toàn bộ tập có nhãn. Vì vậy, nhóm dùng điểm trên tập kiểm tra để báo cáo kết quả áp dụng quy tắc.
+
+\FloatBarrier
+\section{Kết quả tái lập và kết hợp dự đoán}
+
+\subsection{Tái lập phương pháp công khai}
+
+Nhóm chạy ba phương pháp trên Kaggle và dùng các bộ dự đoán công khai mà tác giả cung cấp hoặc dẫn nguồn. Quy trình tái lập bắt đầu từ các dự đoán sẵn có. Phương pháp của dennis6886 hợp nhất và điều chỉnh thứ hạng dự đoán~\cite{dennis}. Phương pháp của monya1 đưa giao dịch trong vùng rủi ro thấp xuống cuối và kết hợp một bộ dự đoán công khai với đầu ra của tổ hợp 34 mô hình~\cite{monya,pack}. Phương pháp của Areeb Ali thử điều chỉnh nhẹ thứ hạng trong một số nhóm giao dịch được chọn~\cite{areeb}.
+
+\begin{table}[htbp]
+\centering
+\caption{ROC-AUC trên Kaggle của các phương án tái lập}
+\label{tab:repro}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\theadleft{Phương pháp} & \thead{Public} & \thead{Private}\\
+\midrule
+Điều chỉnh thứ hạng cục bộ (Areeb Ali) & 0,95560 & \textbf{0,94656}\\
+Vùng rủi ro thấp và tổ hợp 34 mô hình (monya1) & 0,95792 & 0,94578\\
+\textbf{Hợp nhất thứ hạng (dennis6886)} & \textbf{0,95794} & 0,94597\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:repro} ghi điểm của các lần nộp do nhóm thực hiện. Lượt chạy phương pháp của Areeb Ali cho 0,95560 Public, thấp hơn mức 0,95799 tác giả công bố cho một phiên bản có đầu ra khác~\cite{areeb}. Phương án này đạt 0,94656 Private, cao nhất trong nhóm tái lập. Phương pháp của dennis6886 cho điểm Public cao nhất trong ba lượt tái lập, hơn 0,00690 so với phương án tự huấn luyện tốt nhất. Kết quả tái lập là nguồn mang lại thứ hạng cao hơn cho nhóm trên bảng xếp hạng \textbf{Public}.
+
+\subsection{Kết hợp với dự đoán tự huấn luyện}
+
+Các mô hình có thể trả điểm trên những thang khác nhau. Trước khi kết hợp, nhóm đổi điểm của mỗi bên thành hạng phân vị để đưa về cùng thang đo. Nhóm lấy trung bình có trọng số trên toàn bộ tập hoặc chỉ sắp xếp lại trong 10\% giao dịch có hạng cao nhất bên ngoài vùng rủi ro thấp. Ở phép sắp xếp cục bộ, phần còn lại giữ nguyên vị trí. Một biến thể đưa hạng phân vị qua hàm logit trước khi lấy trung bình để thay đổi độ chênh giữa các hạng ở hai đầu phân bố.
+
+\begin{table}[htbp]
+\centering
+\caption{ROC-AUC khi trộn các nguồn dự đoán, với dennis6886 làm mốc}
+\label{tab:mix}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\linewidth}cc@{}}
+\toprule
+\theadleft{Cách kết hợp} & \thead{Public} & \thead{Private}\\
+\midrule
+Hợp nhất thứ hạng của dennis6886, trước khi phối trộn thêm & 0,95794 & 0,94597\\
+Trộn đều thứ hạng từ dennis6886 và monya1 & 0,95793 & 0,94588\\
+Trộn 2\% hạng tự huấn luyện trên toàn tập & 0,95790 & 0,94609\\
+Trộn 5\% hạng tự huấn luyện trên toàn tập & 0,95783 & \textbf{0,94627}\\
+Trộn 5\% hạng tự huấn luyện trong nhóm điểm cao & \textbf{0,95794} & 0,94598\\
+Trộn 10\% hạng tự huấn luyện trên thang logit trong nhóm điểm cao & 0,95792 & 0,94600\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phương án trộn 5\% hạng tự huấn luyện trong nhóm điểm cao hòa mốc 0,95794 Public theo số chữ số Kaggle hiển thị và đạt 0,94598 Private. Trộn cùng tỷ lệ trên toàn tập đạt 0,95783 Public và 0,94627 Private. Đây là điểm Private cao nhất trong các phép trộn, thấp hơn 0,00144 so với phương án tự huấn luyện tốt nhất. Các phép kết hợp đã thử chưa cải thiện điểm Public so với kết quả tái lập. Nhóm còn thử kiểm tra khả năng bổ trợ bằng dự đoán OOF từ tổ hợp công khai của monya1~\cite{pack}. Kết quả thăm dò chưa cho mức tăng nhất quán giữa các cách chia nội bộ.
+
+\FloatBarrier
+\section{Thảo luận}
+
+\subsection{Vì sao thứ tự thay đổi giữa Public và Private?}
+
+Khi chuyển từ Public sang Private, phương án tự huấn luyện có quy tắc vùng rủi ro thấp giảm 0,00333 AUC, còn phương pháp tái lập dẫn đầu trên Public giảm 0,01197. Chênh lệch giữa hai mức giảm đủ lớn để đảo thứ tự. Trên Private, phương án tự huấn luyện cao hơn phương pháp tái lập 0,00174. So với phương án kết hợp có cùng điểm Public 0,95794, chênh lệch Private là 0,00173. Tổ hợp tự huấn luyện trước khi áp dụng quy tắc vùng rủi ro thấp đã đạt 0,94770 Private. Vì vậy, lợi thế này đã xuất hiện ở dự đoán của mô hình trước bước hậu xử lý.
+
+Một cách giải thích đến từ cách tính ROC-AUC. Hai phần chấm điểm chứa các giao dịch khác nhau, nên số cặp gian lận và hợp lệ được xếp đúng sau một bước điều chỉnh có thể thay đổi. Chẳng hạn, việc nâng hạng một nhóm giao dịch có thể có lợi trên Public nếu nhóm đó chứa tương đối nhiều giao dịch gian lận. Trên Private, cùng phép điều chỉnh có thể ít hữu ích hơn nếu nhóm chứa tỷ lệ gian lận thấp hơn hoặc có điểm số phân bố khác. Điểm tổng hợp xác nhận thứ tự đã đảo chiều. Để xác định nhóm giao dịch nào tạo ra khác biệt, cần có nhãn thật theo từng giao dịch trên cả hai phần.
+
+Việc chọn phương án dựa trên nhiều lượt xem điểm Public cũng có thể góp phần vào hiện tượng này. Một phương án được giữ lại vì có điểm Public cao có thể hưởng lợi từ những đặc điểm tình cờ của mẫu dùng để tính điểm. Nghiên cứu về bảng xếp hạng trong các cuộc thi học máy đã mô tả rủi ro này~\cite{ladder}. Trong đồ án, trọng số của tổ hợp tự huấn luyện được chọn từ dự đoán OOF và giữ cố định trước lượt xác nhận. Kết quả Private cao hơn phù hợp với khả năng phương án này ít phụ thuộc vào phản hồi từ Public. Đây là một cách giải thích cho số liệu quan sát, bên cạnh ảnh hưởng của thành phần giao dịch trong từng phần chấm.
+
+\subsection{Ý nghĩa của kết quả thực nghiệm}
+
+Mức tăng lớn nhất sau khi chọn được cấu hình LightGBM đến từ việc bổ sung đặc trưng theo chữ số và mã hóa tỷ lệ gian lận. Kết quả cải thiện trên cả LightGBM và XGBoost cho thấy cách biểu diễn mới hữu ích với hai hệ thống đã thử. Việc giữ một điểm nền tuyến tính rồi học phần điều chỉnh bằng cây giúp tận dụng thêm các quan hệ có điều kiện. Tổ hợp hai nhánh đem lại mức tăng nhỏ hơn, nhưng mức tăng xuất hiện trên cả hai cách chia phát triển và cách chia xác nhận.
+
+Khi kết hợp các nguồn công khai với dự đoán tự huấn luyện, sự khác biệt về thứ hạng chỉ hữu ích nếu nguồn bổ sung giúp sửa nhiều cặp khác lớp hơn số cặp bị xếp sai thêm. Các kết quả trong Bảng~\ref{tab:mix} cho thấy việc trộn toàn tập làm giảm điểm Public, trong khi chỉ điều chỉnh nhóm điểm cao giúp giữ được điểm ở mức hiển thị. Những chênh lệch ở chữ số cuối cần được đọc theo độ chính xác mà Kaggle công bố. Các kết quả cũng giới hạn trong bộ dữ liệu cuộc thi. Đánh giá theo thời gian hay theo chủ thẻ cần thông tin định danh và thời điểm giao dịch đầy đủ hơn.
+
+\begin{samepage}
+\section{Kết luận}
+
+Nhóm xây dựng mô hình dự đoán gian lận từ Logistic Regression và các mô hình cây, sau đó bổ sung mã hóa theo nhãn và kết hợp hai nhánh Logistic Regression với LightGBM. Tổ hợp đạt ROC-AUC trung bình \textbf{0,950275} ở lượt xác nhận nội bộ. Trên Kaggle, dự đoán tự huấn luyện sau khi áp dụng quy tắc vùng rủi ro thấp đạt \textbf{0,95104 Public} và \textbf{0,94771 Private}. Phương pháp tái lập dẫn đầu trên bảng công khai đạt \textbf{0,95794 Public} và 0,94597 Private. Phép kết hợp tốt nhất theo điểm Public hòa ở 0,95794 và đạt 0,94598 Private. Việc báo cáo cả hai phần chấm giúp xác định rõ phương án nào đạt điểm cao trong cuộc thi và phương án nào xếp hạng tốt hơn trên phần kiểm tra còn lại.
+
+\end{samepage}
+
+\clearpage
+\begingroup
+\small
+\bibliographystyle{unsrturl}
+\bibliography{references}
+\endgroup
+\end{document}

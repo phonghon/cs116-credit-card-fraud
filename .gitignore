@@ -1,0 +1,11 @@
+/data/raw/*.csv
+# Generated artifacts stay local. Selected evaluation summaries are tracked.
+/results/
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

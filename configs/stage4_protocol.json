@@ -1,0 +1,167 @@
+{
+  "experiment_id": "Stage4A1_shallow_lightgbm",
+  "version": 1,
+  "locked_at_utc": "2026-11-14T07:13:03.696078+00:00",
+  "hypotheses": {
+    "H1": "Gi?m capacity c? th? c?i thi?n generalization",
+    "H2": "Stumps/shallow g?n tuned g?i ? additive approximation ho?c t??ng t?c th?p; kh?ng ch?ng minh DGP",
+    "H3": "Ranking kh?c c? th? cung c?p diversity, ch?a blend"
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "grid": {
+    "S1": {
+      "num_leaves": 2,
+      "max_depth": 1
+    },
+    "S2": {
+      "num_leaves": 4,
+      "max_depth": 2
+    },
+    "S3": {
+      "num_leaves": 8,
+      "max_depth": 3
+    },
+    "S4": {
+      "num_leaves": 15,
+      "max_depth": 4
+    }
+  },
+  "baseline_parameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "n_estimators": 1500,
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 50,
+    "colsample_bytree": 1.0,
+    "subsample": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 127,
+    "n_jobs": 2,
+    "device_type": "cpu",
+    "deterministic": true,
+    "force_col_wise": true,
+    "histogram_pool_size": 128,
+    "verbosity": -1,
+    "importance_type": "gain",
+    "random_state": 42
+  },
+  "changed_parameters": {
+    "n_estimators": 6000,
+    "early_stopping_rounds": 200
+  },
+  "outer_seeds": [
+    42,
+    2026
+  ],
+  "outer_protocol": "Stratified 3-Fold shuffle, d?ng nguy?n indices Stage2/3A",
+  "inner_protocol": "D?ng nguy?n inner indices; vocabulary fit inner train; early stopping inner validation; refit outer training b?ng best rounds; outer labels ch? ch?m sau prediction",
+  "primary_metric": "ROC-AUC",
+  "references": {
+    "primary": "Stage3B tuned per-fold HPO procedure",
+    "secondary": "Stage2/3A baseline"
+  },
+  "resource_limits": {
+    "threads": 2,
+    "device": "cpu",
+    "sequential": true,
+    "minimum_start_available_mib": 1536,
+    "minimum_phase_available_mib": 1024,
+    "memory_sampling_seconds": 0.2
+  },
+  "random_seeds": {
+    "learner": 42,
+    "outer": [
+      42,
+      2026
+    ],
+    "inner_rule": "outer_seed + fold_number"
+  },
+  "convergence": {
+    "round_ratio": "best_iteration/6000",
+    "near_cap_warning": 0.9,
+    "no_warning_below": 0.9,
+    "cap_limited_rule": "Kh?ng c? early stopping tr??c max_rounds v? evaluated_rounds ??t max_rounds",
+    "early_stop_evidence": "Capture EarlyStopException; exception t?i v?ng cu?i do final_iteration_check kh?ng t?nh l? early stopping tr??c cap",
+    "nonconverged_status": "inconclusive_due_to_cap",
+    "auto_increase_rounds": false,
+    "unknown_stop_rule": "Kh?ng ?? b?ng ch?ng early stopping v? kh?ng ch?m cap: blocked_or_failed, c?n ?i?u tra k? thu?t"
+  },
+  "selection": {
+    "improvement": {
+      "mean_delta_auc_each_seed_min": 0.0005,
+      "positive_folds_each_seed_min": 2,
+      "minimum_fold_delta_auc": -0.001,
+      "require_valid_convergence": true,
+      "require_methodological_validity": true
+    },
+    "diversity": {
+      "mean_delta_auc_each_seed_min": -0.001,
+      "ranking_difference": "?t nh?t m?t fold trong m?i seed c? mean absolute percentile-rank difference >0; ghi correlation diagnostic, kh?ng d?ng ng??ng correlation",
+      "require_valid_convergence": true
+    },
+    "precedence": [
+      "blocked_or_failed",
+      "inconclusive_due_to_cap",
+      "improvement_candidate",
+      "diversity_candidate",
+      "not_selected"
+    ],
+    "tie_rule": "?u ti?n configuration ??n gi?n h?n trong c?c ?ng vi?n ?? ?i?u ki?n; b?o to?n b? deltas, kh?ng ch?n theo fold/seed t?t nh?t",
+    "practical_not_statistical_test": true
+  },
+  "ranking_diagnostics": {
+    "per_fold": [
+      "Spearman",
+      "Pearson",
+      "mean_absolute_percentile_rank_difference",
+      "top_1pct_overlap"
+    ],
+    "pooled": "B? sung; ?u ti?n correlation theo folds"
+  },
+  "reserved_confirmation_seed": {
+    "seed": 3407,
+    "use_in_this_stage": false,
+    "instruction": "Kh?ng t?o splits, train, evaluate ho?c xem k?t qu? seed n?y; ch? d?nh final confirmation t?i ?a hai finalists sau khi kh?a l?a ch?n"
+  },
+  "scope": {
+    "allowed": "??ng 4 configurations ? 3 folds ? 2 seeds; 24 outer experiments, c?ng 24 features",
+    "forbidden": [
+      "HPO",
+      "Feature Engineering",
+      "external data",
+      "blending",
+      "stacking",
+      "new seed",
+      "submission",
+      "automatic budget extension"
+    ]
+  },
+  "interpretation_limit": "Budget/patience kh?c reference: comparison gi?a training configurations, kh?ng ph?i causal effect ch? ri?ng depth/leaves; leaf-wise growth kh?ng ?p balanced trees; outer folds ?? ???c quan s?t ? c?c stages tr??c."
+}

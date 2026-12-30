@@ -1,0 +1,172 @@
+{
+  "experiment_id": "Stage4B_train_only_LOO_frequency",
+  "version": 1,
+  "locked_at_utc": "2026-11-14T11:31:21.270428+00:00",
+  "hypothesis": "Exact-value repetition có thể bổ sung tín hiệu cho S2; kiểm định một nhóm frequency features",
+  "eligibility": {
+    "locked_at_utc": "2026-11-14T11:29:29.234307+00:00",
+    "selection_uses_labels": false,
+    "minimum_repeated_row_ratio": 0.1,
+    "maximum_columns": 3,
+    "excluded": [
+      "id",
+      "is_fraud",
+      "binary/bool",
+      "native categorical"
+    ],
+    "ranking": [
+      "repeated_row_ratio descending",
+      "n_unique descending",
+      "feature name ascending"
+    ],
+    "rounding_for_encoding": false,
+    "train_test_overlap_for_selection": false,
+    "missing_or_infinite_disqualifies": true,
+    "exact_raw_numeric_collision_disqualifies": true
+  },
+  "selected_columns": [
+    "customer_age",
+    "card_age_months",
+    "time_of_day_hour"
+  ],
+  "new_features": [
+    "customer_age_loo_frequency",
+    "card_age_months_loo_frequency",
+    "time_of_day_hour_loo_frequency"
+  ],
+  "original_features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "encoding": {
+    "training": "(count_training(v)-1)/(N_training-1)",
+    "validation": "count_training(v)/N_training",
+    "unseen": 0,
+    "rounding": false,
+    "target_used": false,
+    "missing_policy": "Dừng nếu selected column có missing/Inf",
+    "fit_scope": "Inner training riêng; outer training riêng; không fit toàn train trước CV, không train+test"
+  },
+  "outer_seeds": [
+    42,
+    2026
+  ],
+  "learner_seed": 42,
+  "inner_seed_rule": "outer_seed + fold_number",
+  "validation": "Nguyên outer/inner splits Stage2/3A; per-fold inner early stopping rồi outer refit",
+  "split_hashes": {
+    "42": {
+      "outer_train_1": "56e5a7ea2aaf27f09dd61bcd59684bb6057683f57599d84780abd899f1f42306",
+      "outer_valid_1": "a192655b8c5a91a164349e10d4a47a926e6a3d3c971e166e8e72e19fbe13a992",
+      "inner_train_1": "c3de2075b0787da5fffa69c6eb85098f12c89f62817f8dd305e5cfed74a682f4",
+      "inner_valid_1": "03dace5c9cbab21b776b99f8650f5aa333e83fbfa7c06f735b72cd7487d56748",
+      "outer_train_2": "1b6e7f6e4aa37af9077a57e277e2f84d8da069ba63eafedc9eda8adeec0be97e",
+      "outer_valid_2": "5c1bbbc4ddd6f8ac79adc517578c813b1802db6ea60cc9e10acd23e3dec7d1e6",
+      "inner_train_2": "1a9692a6de87bb7b94cf6f7c83998a3420b4e3c60855ed73a847a74962aafe1d",
+      "inner_valid_2": "8313cb1d3c3b4c209ee63c2ee8b123cf8128f439864099436efacfd539f0fb59",
+      "outer_train_3": "caf5d257a1ef5859e55cbe8afaef8e42fa0ff87c3568f18f33ab6b8e2c98f40f",
+      "outer_valid_3": "a78eb371342f77b9eb20c87e1a55dbdb46c4c479f101dd7cb32961309aa10418",
+      "inner_train_3": "58479c8025954bf0c70d52685db016d4904bcac2f3855757bbd78d8f0540c862",
+      "inner_valid_3": "150b0e59c6b9260d7553bf9e988af6a2d3f86fae22a617d305ae4815dc960bd9"
+    },
+    "2026": {
+      "outer_train_1": "2fb68556ea1719aac60ffa0495d265da5d44da431b771f920fe203d500f2cf9e",
+      "outer_valid_1": "055814614fd5367b9d6fa4026b920900842b637396e1ac681a54256832d4ede3",
+      "inner_train_1": "3d271484956c78a6ec1732bfc36cb446029b41d4387497d3abb3d031fa0644f1",
+      "inner_valid_1": "b7dc6277e74aa26812aaa4113089ea63263d9d87e83d01c4f7903d6ac5a730b3",
+      "outer_train_2": "0b38eb20b7e5aad9287ab9781d158f2484592bf208a43cb88ecec73a2e94cfa1",
+      "outer_valid_2": "1a63498332f7eb4dbcc2f83509f5a0254ea2fced2f5ca4e70f3b4962b5a105d2",
+      "inner_train_2": "72abdfc7c17f59a4fc8036ec7c581b611626d5b35401788193e574f6b285c675",
+      "inner_valid_2": "a77caa87b96042c153d9144fa30408a8ed29946fe84cc70ec122552056966fbe",
+      "outer_train_3": "489a0db27ef2ffc404a879ec257b053388fed67f9671426799709fc5ad413eca",
+      "outer_valid_3": "d9ccb73a42638b7e2e0889b944bdc6a197e84979985f13cc9468267f6999bed4",
+      "inner_train_3": "21b4dc71a4c86ca348b05b026141bc91ebc8fc4fc5843350609c3c18e9b07364",
+      "inner_valid_3": "148fe143d0ad3686ee0cf767344b5ed972c07bd36171f126cf19279df66a8558"
+    }
+  },
+  "parameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "n_estimators": 6000,
+    "learning_rate": 0.05,
+    "num_leaves": 4,
+    "max_depth": 2,
+    "min_child_samples": 50,
+    "colsample_bytree": 1.0,
+    "subsample": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 127,
+    "n_jobs": 2,
+    "device_type": "cpu",
+    "deterministic": true,
+    "force_col_wise": true,
+    "histogram_pool_size": 128,
+    "verbosity": -1,
+    "importance_type": "gain",
+    "random_state": 42
+  },
+  "early_stopping_rounds": 200,
+  "final_rounds_2249_used": false,
+  "primary_metric": "ROC-AUC",
+  "selection": {
+    "mean_delta_auc_min_each_seed": 0.0005,
+    "positive_folds_min_each_seed": 2,
+    "minimum_fold_delta_auc": -0.001,
+    "require_valid_convergence": true,
+    "require_valid_methodology": true,
+    "fallback": "Giữ A0 nếu không đạt toàn bộ điều kiện trên cả hai seeds",
+    "practical_not_significance_test": true
+  },
+  "convergence": "Tái sử dụng Stage4A1: capture early stop trước cap; cap-limited hoặc unknown stop không đủ điều kiện giữ A1; không tự nâng budget",
+  "resource_limits": {
+    "threads": 2,
+    "device": "cpu",
+    "sequential": true,
+    "minimum_start_available_mib": 1536,
+    "minimum_phase_available_mib": 1024,
+    "memory_sampling_seconds": 0.2
+  },
+  "budget": {
+    "new_configurations": 1,
+    "maximum_outer_evaluations": 6,
+    "maximum_inner_and_refit_fits": 12,
+    "no_extra_search": true
+  },
+  "audit_sha256": "d47f8f3f4973e1d88052a318302e3f4cbe8868cb985a094fda9fb33e208061fb",
+  "audit_rules_sha256": "2319f6f720604df097c73120159d62c3dd09b1f3d6984fb061973dc55901f94e",
+  "selected_columns_sha256": "5445a34ee7f629b41fff280e5f0a0be14da59ef7d27edbf8fe17846831715ea2",
+  "limitations": "LOO train/validation distribution shift; hai seeds không độc lập; outer folds đã quan sát; practical criteria không phải significance test",
+  "forbidden": [
+    "HPO",
+    "target encoding",
+    "external lookup",
+    "ensemble",
+    "third seed",
+    "full-data candidate",
+    "submission",
+    "LB selection",
+    "A2 variants"
+  ]
+}
